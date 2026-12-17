@@ -66,7 +66,8 @@ const {
   cities,
   regions,
   timezones,
-  blocklist
+  blocklist,
+  locales
 } = data
 ```
 
