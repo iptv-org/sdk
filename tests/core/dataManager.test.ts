@@ -19,6 +19,7 @@ describe('DataManager', () => {
     'feeds',
     'guides',
     'languages',
+    'locales',
     'logos',
     'regions',
     'streams',

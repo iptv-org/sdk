@@ -17,6 +17,7 @@ const files = [
   'feeds',
   'guides',
   'languages',
+  'locales',
   'logos',
   'regions',
   'streams',
