@@ -1,0 +1,13 @@
+[
+  {
+    "code": "zh-Hant-HK",
+    "name": "Chinese (Traditional - Hong Kong)",
+    "language": "zho",
+    "country": "HK",
+    "script": "Hant",
+    "namespaces": [
+      "categories",
+      "regions"
+    ]
+  }
+]
