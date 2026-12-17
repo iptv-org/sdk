@@ -17,6 +17,7 @@
 - [GuideSource](type-aliases/GuideSource.md)
 - [GuideData](type-aliases/GuideData.md)
 - [LanguageData](type-aliases/LanguageData.md)
+- [LocaleData](type-aliases/LocaleData.md)
 - [LogoData](type-aliases/LogoData.md)
 - [RegionData](type-aliases/RegionData.md)
 - [StreamData](type-aliases/StreamData.md)

@@ -12,6 +12,7 @@
 - [Feed](classes/Feed.md)
 - [Guide](classes/Guide.md)
 - [Language](classes/Language.md)
+- [Locale](classes/Locale.md)
 - [Logo](classes/Logo.md)
 - [Region](classes/Region.md)
 - [Stream](classes/Stream.md)

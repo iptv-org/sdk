@@ -10,6 +10,7 @@ type ModelData =
   | FeedData
   | GuideData
   | LanguageData
+  | LocaleData
   | LogoData
   | RegionData
   | StreamData
