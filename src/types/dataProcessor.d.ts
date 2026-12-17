@@ -7,6 +7,7 @@ type ModelData =
   | FeedData
   | GuideData
   | LanguageData
+  | LocaleData
   | LogoData
   | RegionData
   | StreamData
@@ -24,6 +25,7 @@ export type ProcessedData = {
   feeds: Collection<Feed>
   guides: Collection<Guide>
   languages: Collection<Language>
+  locales: Collection<Locale>
   logos: Collection<Logo>
   regions: Collection<Region>
   streams: Collection<Stream>

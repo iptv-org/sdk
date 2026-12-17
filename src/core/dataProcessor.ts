@@ -6,6 +6,7 @@ import {
   Subdivision,
   Category,
   Language,
+  Locale,
   Timezone,
   Channel,
   Country,
@@ -29,6 +30,7 @@ export class DataProcessor {
     const feeds = new Collection(data.feeds).map<Feed>(data => new Feed(data))
     const guides = new Collection(data.guides).map<Guide>(data => new Guide(data))
     const languages = new Collection(data.languages).map<Language>(data => new Language(data))
+    const locales = new Collection(data.locales).map<Locale>(data => new Locale(data))
     const logos = new Collection(data.logos).map<Logo>(data => new Logo(data))
     const regions = new Collection(data.regions).map<Region>(data => new Region(data))
     const streams = new Collection(data.streams).map<Stream>(data => new Stream(data))
@@ -50,6 +52,7 @@ export class DataProcessor {
     store.guidesGroupedByChannel = guides.groupBy((guide: Guide) => guide.channel)
     store.guidesGroupedByStreamId = guides.groupBy((guide: Guide) => guide.getStreamId())
     store.languagesKeyByCode = languages.keyBy((language: Language) => language.code)
+    store.localesKeyByCode = locales.keyBy((locale: Locale) => locale.code)
     store.logosGroupedByChannel = logos.groupBy((logo: Logo) => logo.channel)
     store.logosGroupedByStreamId = logos.groupBy((logo: Logo) => logo.getStreamId())
     store.regionsKeyByCode = regions.keyBy((region: Region) => region.code)
@@ -70,6 +73,7 @@ export class DataProcessor {
       feeds,
       guides,
       languages,
+      locales,
       logos,
       regions,
       streams,
