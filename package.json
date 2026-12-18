@@ -42,7 +42,8 @@
     "@freearhey/search-js": "^0.3.0",
     "@ntlab/sfetch": "^1.2.0",
     "axios": "^1.15.2",
-    "dayjs": "^1.11.18"
+    "dayjs": "^1.11.18",
+    "i18next": "^27.2.15"
   },
   "overrides": {
     "esbuild": "0.23.1"
