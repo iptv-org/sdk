@@ -11,7 +11,7 @@ export class City {
   /** [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) code of the subdivision where the city is located */
   subdivision: string | null
   /** City name */
-  name: string
+  #name: string
   /** [UN/LOCODE](https://en.wikipedia.org/wiki/UN/LOCODE) of the city */
   code: string
   /** ID of this city in [Wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page) */
@@ -20,9 +20,15 @@ export class City {
   constructor(data: CityData) {
     this.country = data.country || ''
     this.subdivision = data.subdivision || null
-    this.name = data.name || ''
+    this.#name = data.name || ''
     this.code = data.code || ''
     this.wikidata_id = data.wikidata_id || ''
+  }
+
+  get name(): string {
+    return store.i18n.t(`cities:${this.code}/name`, {
+      defaultValue: this.#name
+    })
   }
 
   /** @returns Country in which the city is located */

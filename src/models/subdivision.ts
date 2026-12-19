@@ -7,7 +7,7 @@ export class Subdivision {
   /** [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code of the country */
   country: string
   /** Subdivision name */
-  name: string
+  #name: string
   /** [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) code of the subdivision */
   code: string
   /** [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) code of the parent subdivision */
@@ -15,9 +15,15 @@ export class Subdivision {
 
   constructor(data: SubdivisionData) {
     this.country = data.country || ''
-    this.name = data.name || ''
+    this.#name = data.name || ''
     this.code = data.code || ''
     this.parent = data.parent || null
+  }
+
+  get name(): string {
+    return store.i18n.t(`subdivisions:${this.code}/name`, {
+      defaultValue: this.#name
+    })
   }
 
   /** @returns Country in which the subdivision is located */

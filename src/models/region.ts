@@ -7,14 +7,20 @@ export class Region {
   /** Code of the region */
   code: string
   /** Full name of the region */
-  name: string
+  #name: string
   /** List of countries in the region */
   countries: string[]
 
   constructor(data: RegionData) {
     this.code = data.code || ''
-    this.name = data.name || ''
+    this.#name = data.name || ''
     this.countries = data.countries || []
+  }
+
+  get name(): string {
+    return store.i18n.t(`regions:${this.code}/name`, {
+      defaultValue: this.#name
+    })
   }
 
   /** @returns List of regions related to the region */

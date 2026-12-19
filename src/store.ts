@@ -13,8 +13,10 @@ import type {
   BlocklistRecord,
   Guide,
   Logo,
-  Stream
+  Stream,
+  LocaleNamespace
 } from './models'
+import i18next from 'i18next'
 
 export default {
   blocklistRecordsGroupedByChannel: new Dictionary<BlocklistRecord[]>(),
@@ -36,7 +38,11 @@ export default {
   streamsGroupedById: new Dictionary<Stream[]>(),
   subdivisionsKeyByCode: new Dictionary<Subdivision>(),
   timezonesKeyById: new Dictionary<Timezone>(),
+  localeNamespacesGroupedByLocale: new Dictionary<LocaleNamespace[]>(),
   cities: new Collection<City>(),
   regions: new Collection<Region>(),
-  subdivisions: new Collection<Subdivision>()
+  subdivisions: new Collection<Subdivision>(),
+  localeNamespaces: new Collection<LocaleNamespace>(),
+  i18n: i18next.createInstance(),
+  locale: 'en'
 }

@@ -1,5 +1,6 @@
 import type { ProcessedData, RawData } from '../types/dataProcessor'
 import { Collection } from '@freearhey/core'
+import i18next from 'i18next'
 import store from '../store'
 import {
   BlocklistRecord,
@@ -15,7 +16,8 @@ import {
   Guide,
   City,
   Feed,
-  Logo
+  Logo,
+  LocaleNamespace
 } from '../models'
 
 export class DataProcessor {
@@ -31,6 +33,9 @@ export class DataProcessor {
     const guides = new Collection(data.guides).map<Guide>(data => new Guide(data))
     const languages = new Collection(data.languages).map<Language>(data => new Language(data))
     const locales = new Collection(data.locales).map<Locale>(data => new Locale(data))
+    const localeNamespaces = new Collection(data.localeNamespaces).map<LocaleNamespace>(
+      data => new LocaleNamespace(data)
+    )
     const logos = new Collection(data.logos).map<Logo>(data => new Logo(data))
     const regions = new Collection(data.regions).map<Region>(data => new Region(data))
     const streams = new Collection(data.streams).map<Stream>(data => new Stream(data))
@@ -53,6 +58,9 @@ export class DataProcessor {
     store.guidesGroupedByStreamId = guides.groupBy((guide: Guide) => guide.getStreamId())
     store.languagesKeyByCode = languages.keyBy((language: Language) => language.code)
     store.localesKeyByCode = locales.keyBy((locale: Locale) => locale.code)
+    store.localeNamespacesGroupedByLocale = localeNamespaces.groupBy(
+      (localeNamespace: LocaleNamespace) => localeNamespace.locale
+    )
     store.logosGroupedByChannel = logos.groupBy((logo: Logo) => logo.channel)
     store.logosGroupedByStreamId = logos.groupBy((logo: Logo) => logo.getStreamId())
     store.regionsKeyByCode = regions.keyBy((region: Region) => region.code)
@@ -63,6 +71,24 @@ export class DataProcessor {
     store.cities = cities
     store.regions = regions
     store.subdivisions = subdivisions
+    store.localeNamespaces = localeNamespaces
+
+    const resources: Record<string, Record<string, Record<string, string>>> = {}
+    locales.forEach((locale: Locale) => {
+      if (!locale.namespaces.length) return
+      resources[locale.code] = locale.getResources()
+    })
+
+    const i18n = i18next.createInstance()
+    i18n.init({
+      initAsync: false,
+      lng: store.locale || 'en',
+      fallbackLng: 'en',
+      nsSeparator: ':',
+      keySeparator: false,
+      resources
+    })
+    store.i18n = i18n
 
     return {
       blocklist,

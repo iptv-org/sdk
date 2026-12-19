@@ -8,6 +8,7 @@ type ModelData =
   | GuideData
   | LanguageData
   | LocaleData
+  | LocaleNamespaceData
   | LogoData
   | RegionData
   | StreamData

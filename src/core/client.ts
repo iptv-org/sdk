@@ -3,18 +3,20 @@ import type { ProcessedData } from '../types/dataProcessor'
 import { Collection, Dictionary } from '@freearhey/core'
 import { SearchEngine } from './searchEngine'
 import { DataManager } from './dataManager'
-import { Channel } from '../models'
+import { Channel, Locale } from '../models'
 import { isNode } from '../utils'
+import store from '../store'
 
 export class Client {
   #dataManager: DataManager
   #channelsKeyById?: Dictionary<Channel>
   #searchIndex: any
 
-  constructor(options?: { dataDir?: string }) {
+  constructor(options?: { dataDir?: string; locale?: string }) {
     const dataDir = options ? options.dataDir : undefined
 
     this.#dataManager = new DataManager({ dataDir })
+    store.locale = options && options.locale ? options.locale : 'en'
   }
 
   async load() {
@@ -29,17 +31,25 @@ export class Client {
     this.#dataManager.processData()
 
     const processedData = this.getData()
-
     if (!processedData) return
 
-    const channels = processedData.channels
+    this.#channelsKeyById = processedData.channels.keyBy((channel: Channel) => channel.id)
+    this.#buildSearchIndex()
+  }
 
+  async setLocale(locale: string) {
+    store.locale = locale
+    if (store.i18n) {
+      await store.i18n.changeLanguage(locale)
+      this.#buildSearchIndex()
+    }
+  }
+
+  #buildSearchIndex() {
+    const channels = this.getData()?.channels
     if (!channels) return
 
-    this.#channelsKeyById = channels.keyBy((channel: Channel) => channel.id)
-
     const searchableData = channels.map((channel: Channel) => channel.getSearchable())
-
     this.#searchIndex = SearchEngine.createIndex<ChannelSearchableData>(searchableData.all())
   }
 

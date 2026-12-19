@@ -8,7 +8,7 @@ import store from '../store'
 
 export class Country {
   /** Name of the country */
-  name: string
+  #name: string
   /** [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code of the country */
   code: string
   /** List of official language [ISO 639-3](https://en.wikipedia.org/wiki/ISO_639-3) codes of the country */
@@ -17,10 +17,16 @@ export class Country {
   flag: string
 
   constructor(data: CountryData) {
-    this.name = data.name || ''
+    this.#name = data.name || ''
     this.code = data.code || ''
     this.languages = data.languages || []
     this.flag = data.flag || ''
+  }
+
+  get name(): string {
+    return store.i18n.t(`countries:${this.code}/name`, {
+      defaultValue: this.#name
+    })
   }
 
   /** @returns List of official languages of the country */

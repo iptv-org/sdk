@@ -16,7 +16,7 @@ export class Channel {
   /** Unique channel ID */
   id: string
   /** Full name of the channel */
-  name: string
+  #name: string
   /** List of alternative channel names */
   alt_names: string[]
   /** Name of the network operating the channel */
@@ -40,7 +40,7 @@ export class Channel {
 
   constructor(data: ChannelData) {
     this.id = data.id || ''
-    this.name = data.name || ''
+    this.#name = data.name || ''
     this.alt_names = data.alt_names || []
     this.network = data.network || null
     this.owners = data.owners || []
@@ -51,6 +51,12 @@ export class Channel {
     this.closed = data.closed || null
     this.replaced_by = data.replaced_by || null
     this.website = data.website || null
+  }
+
+  get name(): string {
+    return store.i18n.t(`channels:${this.id}/name`, {
+      defaultValue: this.#name
+    })
   }
 
   /** @returns `true` if the channel is marked as "closed" */

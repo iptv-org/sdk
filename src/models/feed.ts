@@ -10,7 +10,7 @@ export class Feed {
   /** Unique feed ID */
   id: string
   /** Name of the feed */
-  name: string
+  #name: string
   /** List of alternative feed names */
   alt_names: string[]
   /** Indicates if this feed is the main for the channel */
@@ -27,13 +27,19 @@ export class Feed {
   constructor(data: FeedData) {
     this.channel = data.channel || ''
     this.id = data.id || ''
-    this.name = data.name || ''
+    this.#name = data.name || ''
     this.alt_names = data.alt_names || []
     this.is_main = data.is_main || false
     this.broadcast_area = data.broadcast_area || []
     this.languages = data.languages || []
     this.timezones = data.timezones || []
     this.format = data.format || ''
+  }
+
+  get name(): string {
+    return store.i18n.t(`feeds:${this.id}/name`, {
+      defaultValue: this.#name
+    })
   }
 
   /** @returns Stream ID for the feed */

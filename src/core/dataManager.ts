@@ -1,7 +1,7 @@
 import axios, { type AxiosInstance, type AxiosRequestConfig } from 'axios'
 import type { ProcessedData, RawData } from '../types/dataProcessor'
 import { DataProcessor } from './dataProcessor'
-import { Collection } from '@freearhey/core'
+import { Collection, Dictionary } from '@freearhey/core'
 import doFetch from '@ntlab/sfetch'
 import { isNode } from '../utils'
 import {
@@ -20,6 +20,7 @@ import {
   Subdivision,
   Timezone
 } from '../models'
+import type { LocaleData } from '../types'
 
 const files = [
   'blocklist',
@@ -61,6 +62,20 @@ export class DataManager {
     const requests = files.map(basename => this.downloadFileToDisk(basename, params))
 
     await Promise.allSettled(requests).catch(console.error)
+
+    const locales = (await this.loadFileFromDisk('locales')) as LocaleData[]
+    const namespaceRequests: Promise<unknown>[] = []
+
+    for (const locale of locales) {
+      if (!locale.namespaces?.length) continue
+      for (const name of locale.namespaces) {
+        namespaceRequests.push(this.downloadFileToDisk(`locales/${locale.code}/${name}`, params))
+      }
+    }
+
+    if (namespaceRequests.length > 0) {
+      await Promise.allSettled(namespaceRequests).catch(console.error)
+    }
   }
 
   async downloadFileToDisk(basename: string, requestConfig?: AxiosRequestConfig) {
@@ -101,6 +116,39 @@ export class DataManager {
     for (const basename of files) {
       this.#rawData[basename] = await this.loadFileFromDisk(basename)
     }
+
+    this.#rawData.localeNamespaces = []
+    const locales = (this.#rawData.locales || []) as LocaleData[]
+
+    for (const locale of locales) {
+      if (!locale.namespaces?.length) continue
+      for (const name of locale.namespaces) {
+        const strings = await this.loadObjectFromDisk(`locales/${locale.code}/${name}`)
+        this.#rawData.localeNamespaces.push({
+          locale: locale.code,
+          name,
+          strings
+        })
+      }
+    }
+  }
+
+  async loadObjectFromDisk(basename: string): Promise<Record<string, string>> {
+    if (!isNode()) throw new Error('Node.js is required to load files from the disk.')
+
+    const fs = await import('node:fs')
+    const path = await import('node:path')
+
+    try {
+      const filepath = path.resolve(this.#dataDir, `${basename}.json`)
+      const content = fs.readFileSync(filepath, 'utf8')
+
+      return JSON.parse(content)
+    } catch (err) {
+      console.error(err)
+
+      return {}
+    }
   }
 
   async loadFileFromDisk(basename: string): Promise<object[]> {
@@ -123,17 +171,46 @@ export class DataManager {
 
   async downloadToMemory(config?: { request?: AxiosRequestConfig }) {
     const params = config ? config.request : undefined
-    const queue = files.map(basename => {
-      return {
-        basename,
-        url: `${this.#baseUrl}/${basename}.json`,
-        params
-      }
-    })
+    const queue = files.map(basename => ({
+      basename,
+      url: `${this.#baseUrl}/${basename}.json`,
+      params
+    }))
 
     await doFetch(queue, (req, data) => {
       this.#rawData[req.basename] = data
     }).catch(console.error)
+
+    this.#rawData.localeNamespaces = []
+    const locales = (this.#rawData.locales || []) as LocaleData[]
+    const namespaceQueue: {
+      locale: string
+      name: string
+      url: string
+      params?: AxiosRequestConfig
+    }[] = []
+
+    for (const locale of locales) {
+      if (!locale.namespaces?.length) continue
+      for (const name of locale.namespaces) {
+        namespaceQueue.push({
+          locale: locale.code,
+          name,
+          url: `${this.#baseUrl}/locales/${locale.code}/${name}.json`,
+          params
+        })
+      }
+    }
+
+    if (namespaceQueue.length > 0) {
+      await doFetch(namespaceQueue, (req, data) => {
+        this.#rawData.localeNamespaces.push({
+          locale: req.locale,
+          name: req.name,
+          strings: data as Record<string, string>
+        })
+      }).catch(console.error)
+    }
   }
 
   loadFromMemory() {
