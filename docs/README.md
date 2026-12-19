@@ -14,3 +14,4 @@
 ## Variables
 
 - [default](variables/default.md)
+- [store](variables/store.md)

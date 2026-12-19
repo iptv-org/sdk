@@ -1,6 +1,6 @@
 # Class: Locale
 
-Defined in: [models/locale.ts:3](https://github.com/iptv-org/sdk/blob/master/src/models/locale.ts#L3)
+Defined in: [models/locale.ts:6](https://github.com/iptv-org/sdk/blob/master/src/models/locale.ts#L6)
 
 ## Constructors
 
@@ -10,7 +10,7 @@ Defined in: [models/locale.ts:3](https://github.com/iptv-org/sdk/blob/master/src
 new Locale(data: LocaleData): Locale;
 ```
 
-Defined in: [models/locale.ts:17](https://github.com/iptv-org/sdk/blob/master/src/models/locale.ts#L17)
+Defined in: [models/locale.ts:20](https://github.com/iptv-org/sdk/blob/master/src/models/locale.ts#L20)
 
 #### Parameters
 
@@ -30,21 +30,9 @@ Defined in: [models/locale.ts:17](https://github.com/iptv-org/sdk/blob/master/sr
 code: string;
 ```
 
-Defined in: [models/locale.ts:5](https://github.com/iptv-org/sdk/blob/master/src/models/locale.ts#L5)
+Defined in: [models/locale.ts:8](https://github.com/iptv-org/sdk/blob/master/src/models/locale.ts#L8)
 
 [BCP 47](https://en.wikipedia.org/wiki/IETF_language_tag) code of the locale
-
-***
-
-### name
-
-```ts
-name: string;
-```
-
-Defined in: [models/locale.ts:7](https://github.com/iptv-org/sdk/blob/master/src/models/locale.ts#L7)
-
-Locale name
 
 ***
 
@@ -54,7 +42,7 @@ Locale name
 language: string;
 ```
 
-Defined in: [models/locale.ts:9](https://github.com/iptv-org/sdk/blob/master/src/models/locale.ts#L9)
+Defined in: [models/locale.ts:12](https://github.com/iptv-org/sdk/blob/master/src/models/locale.ts#L12)
 
 [ISO 639-3](https://en.wikipedia.org/wiki/ISO_639-3) code of the language
 
@@ -66,7 +54,7 @@ Defined in: [models/locale.ts:9](https://github.com/iptv-org/sdk/blob/master/src
 country: string | null;
 ```
 
-Defined in: [models/locale.ts:11](https://github.com/iptv-org/sdk/blob/master/src/models/locale.ts#L11)
+Defined in: [models/locale.ts:14](https://github.com/iptv-org/sdk/blob/master/src/models/locale.ts#L14)
 
 [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code of the country
 
@@ -78,7 +66,7 @@ Defined in: [models/locale.ts:11](https://github.com/iptv-org/sdk/blob/master/sr
 script: string | null;
 ```
 
-Defined in: [models/locale.ts:13](https://github.com/iptv-org/sdk/blob/master/src/models/locale.ts#L13)
+Defined in: [models/locale.ts:16](https://github.com/iptv-org/sdk/blob/master/src/models/locale.ts#L16)
 
 [ISO 15924](https://en.wikipedia.org/wiki/ISO_15924) code of the writing script
 
@@ -90,11 +78,59 @@ Defined in: [models/locale.ts:13](https://github.com/iptv-org/sdk/blob/master/sr
 namespaces: string[];
 ```
 
-Defined in: [models/locale.ts:15](https://github.com/iptv-org/sdk/blob/master/src/models/locale.ts#L15)
+Defined in: [models/locale.ts:18](https://github.com/iptv-org/sdk/blob/master/src/models/locale.ts#L18)
 
 List of available translation namespaces
 
+## Accessors
+
+### name
+
+#### Get Signature
+
+```ts
+get name(): string;
+```
+
+Defined in: [models/locale.ts:29](https://github.com/iptv-org/sdk/blob/master/src/models/locale.ts#L29)
+
+##### Returns
+
+`string`
+
 ## Methods
+
+### getNamespaces()
+
+```ts
+getNamespaces(): Collection<LocaleNamespace>;
+```
+
+Defined in: [models/locale.ts:36](https://github.com/iptv-org/sdk/blob/master/src/models/locale.ts#L36)
+
+#### Returns
+
+`Collection`\<[`LocaleNamespace`](LocaleNamespace.md)\>
+
+List of loaded translation namespaces for the locale
+
+***
+
+### getResources()
+
+```ts
+getResources(): Record<string, Record<string, string>>;
+```
+
+Defined in: [models/locale.ts:43](https://github.com/iptv-org/sdk/blob/master/src/models/locale.ts#L43)
+
+#### Returns
+
+`Record`\<`string`, `Record`\<`string`, `string`\>\>
+
+Translation strings grouped by namespace
+
+***
 
 ### toJSON()
 
@@ -102,7 +138,7 @@ List of available translation namespaces
 toJSON(): string;
 ```
 
-Defined in: [models/locale.ts:27](https://github.com/iptv-org/sdk/blob/master/src/models/locale.ts#L27)
+Defined in: [models/locale.ts:53](https://github.com/iptv-org/sdk/blob/master/src/models/locale.ts#L53)
 
 #### Returns
 
@@ -118,7 +154,7 @@ JSON version of all data
 toObject(): LocaleData;
 ```
 
-Defined in: [models/locale.ts:32](https://github.com/iptv-org/sdk/blob/master/src/models/locale.ts#L32)
+Defined in: [models/locale.ts:58](https://github.com/iptv-org/sdk/blob/master/src/models/locale.ts#L58)
 
 #### Returns
 

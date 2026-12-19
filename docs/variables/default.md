@@ -6,7 +6,7 @@ default: {
 };
 ```
 
-Defined in: [index.ts:8](https://github.com/iptv-org/sdk/blob/master/src/index.ts#L8)
+Defined in: [index.ts:9](https://github.com/iptv-org/sdk/blob/master/src/index.ts#L9)
 
 ## Type Declaration
 

@@ -36,18 +36,6 @@ Defined in: [models/subdivision.ts:8](https://github.com/iptv-org/sdk/blob/maste
 
 ***
 
-### name
-
-```ts
-name: string;
-```
-
-Defined in: [models/subdivision.ts:10](https://github.com/iptv-org/sdk/blob/master/src/models/subdivision.ts#L10)
-
-Subdivision name
-
-***
-
 ### code
 
 ```ts
@@ -70,6 +58,22 @@ Defined in: [models/subdivision.ts:14](https://github.com/iptv-org/sdk/blob/mast
 
 [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) code of the parent subdivision
 
+## Accessors
+
+### name
+
+#### Get Signature
+
+```ts
+get name(): string;
+```
+
+Defined in: [models/subdivision.ts:23](https://github.com/iptv-org/sdk/blob/master/src/models/subdivision.ts#L23)
+
+##### Returns
+
+`string`
+
 ## Methods
 
 ### getCountry()
@@ -78,7 +82,7 @@ Defined in: [models/subdivision.ts:14](https://github.com/iptv-org/sdk/blob/mast
 getCountry(): Country | undefined;
 ```
 
-Defined in: [models/subdivision.ts:24](https://github.com/iptv-org/sdk/blob/master/src/models/subdivision.ts#L24)
+Defined in: [models/subdivision.ts:30](https://github.com/iptv-org/sdk/blob/master/src/models/subdivision.ts#L30)
 
 #### Returns
 
@@ -94,7 +98,7 @@ Country in which the subdivision is located
 getParent(): Subdivision | undefined;
 ```
 
-Defined in: [models/subdivision.ts:29](https://github.com/iptv-org/sdk/blob/master/src/models/subdivision.ts#L29)
+Defined in: [models/subdivision.ts:35](https://github.com/iptv-org/sdk/blob/master/src/models/subdivision.ts#L35)
 
 #### Returns
 
@@ -110,7 +114,7 @@ Parent subdivision
 getCities(): Collection<City>;
 ```
 
-Defined in: [models/subdivision.ts:36](https://github.com/iptv-org/sdk/blob/master/src/models/subdivision.ts#L36)
+Defined in: [models/subdivision.ts:42](https://github.com/iptv-org/sdk/blob/master/src/models/subdivision.ts#L42)
 
 #### Returns
 
@@ -126,7 +130,7 @@ List of cities in which the subdivision is located
 getRegions(): Collection<Region>;
 ```
 
-Defined in: [models/subdivision.ts:41](https://github.com/iptv-org/sdk/blob/master/src/models/subdivision.ts#L41)
+Defined in: [models/subdivision.ts:47](https://github.com/iptv-org/sdk/blob/master/src/models/subdivision.ts#L47)
 
 #### Returns
 
@@ -142,7 +146,7 @@ List of regions in which the city is located
 toJSON(): string;
 ```
 
-Defined in: [models/subdivision.ts:49](https://github.com/iptv-org/sdk/blob/master/src/models/subdivision.ts#L49)
+Defined in: [models/subdivision.ts:55](https://github.com/iptv-org/sdk/blob/master/src/models/subdivision.ts#L55)
 
 #### Returns
 
@@ -158,7 +162,7 @@ JSON version of all data
 toObject(): SubdivisionData;
 ```
 
-Defined in: [models/subdivision.ts:54](https://github.com/iptv-org/sdk/blob/master/src/models/subdivision.ts#L54)
+Defined in: [models/subdivision.ts:60](https://github.com/iptv-org/sdk/blob/master/src/models/subdivision.ts#L60)
 
 #### Returns
 

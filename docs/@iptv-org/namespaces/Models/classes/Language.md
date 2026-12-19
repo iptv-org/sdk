@@ -1,6 +1,6 @@
 # Class: Language
 
-Defined in: [models/language.ts:3](https://github.com/iptv-org/sdk/blob/master/src/models/language.ts#L3)
+Defined in: [models/language.ts:4](https://github.com/iptv-org/sdk/blob/master/src/models/language.ts#L4)
 
 ## Constructors
 
@@ -10,7 +10,7 @@ Defined in: [models/language.ts:3](https://github.com/iptv-org/sdk/blob/master/s
 new Language(data: LanguageData): Language;
 ```
 
-Defined in: [models/language.ts:9](https://github.com/iptv-org/sdk/blob/master/src/models/language.ts#L9)
+Defined in: [models/language.ts:10](https://github.com/iptv-org/sdk/blob/master/src/models/language.ts#L10)
 
 #### Parameters
 
@@ -24,27 +24,31 @@ Defined in: [models/language.ts:9](https://github.com/iptv-org/sdk/blob/master/s
 
 ## Properties
 
-### name
-
-```ts
-name: string;
-```
-
-Defined in: [models/language.ts:5](https://github.com/iptv-org/sdk/blob/master/src/models/language.ts#L5)
-
-Language name
-
-***
-
 ### code
 
 ```ts
 code: string;
 ```
 
-Defined in: [models/language.ts:7](https://github.com/iptv-org/sdk/blob/master/src/models/language.ts#L7)
+Defined in: [models/language.ts:8](https://github.com/iptv-org/sdk/blob/master/src/models/language.ts#L8)
 
 [ISO 639-3](https://en.wikipedia.org/wiki/ISO_639-3) code of the language
+
+## Accessors
+
+### name
+
+#### Get Signature
+
+```ts
+get name(): string;
+```
+
+Defined in: [models/language.ts:15](https://github.com/iptv-org/sdk/blob/master/src/models/language.ts#L15)
+
+##### Returns
+
+`string`
 
 ## Methods
 
@@ -54,7 +58,7 @@ Defined in: [models/language.ts:7](https://github.com/iptv-org/sdk/blob/master/s
 toJSON(): string;
 ```
 
-Defined in: [models/language.ts:15](https://github.com/iptv-org/sdk/blob/master/src/models/language.ts#L15)
+Defined in: [models/language.ts:22](https://github.com/iptv-org/sdk/blob/master/src/models/language.ts#L22)
 
 #### Returns
 
@@ -70,7 +74,7 @@ JSON version of all data
 toObject(): LanguageData;
 ```
 
-Defined in: [models/language.ts:20](https://github.com/iptv-org/sdk/blob/master/src/models/language.ts#L20)
+Defined in: [models/language.ts:27](https://github.com/iptv-org/sdk/blob/master/src/models/language.ts#L27)
 
 #### Returns
 

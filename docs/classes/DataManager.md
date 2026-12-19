@@ -1,6 +1,6 @@
 # Class: DataManager
 
-Defined in: [core/dataManager.ts:41](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L41)
+Defined in: [core/dataManager.ts:26](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L26)
 
 ## Constructors
 
@@ -12,7 +12,7 @@ new DataManager(config?: {
 }): DataManager;
 ```
 
-Defined in: [core/dataManager.ts:49](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L49)
+Defined in: [core/dataManager.ts:33](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L33)
 
 #### Parameters
 
@@ -32,11 +32,11 @@ Defined in: [core/dataManager.ts:49](https://github.com/iptv-org/sdk/blob/master
 
 ```ts
 downloadToDisk(config?: {
-  request?: AxiosRequestConfig<any>;
+  request?: AxiosRequestConfig<any, any>;
 }): Promise<void>;
 ```
 
-Defined in: [core/dataManager.ts:59](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L59)
+Defined in: [core/dataManager.ts:43](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L43)
 
 #### Parameters
 
@@ -44,7 +44,7 @@ Defined in: [core/dataManager.ts:59](https://github.com/iptv-org/sdk/blob/master
 
 ###### request?
 
-`AxiosRequestConfig`\<`any`\>
+`AxiosRequestConfig`\<`any`, `any`\>
 
 #### Returns
 
@@ -55,10 +55,10 @@ Defined in: [core/dataManager.ts:59](https://github.com/iptv-org/sdk/blob/master
 ### downloadFileToDisk()
 
 ```ts
-downloadFileToDisk(basename: string, requestConfig?: AxiosRequestConfig<any>): Promise<unknown>;
+downloadFileToDisk(basename: string, requestConfig?: AxiosRequestConfig<any, any>): Promise<unknown>;
 ```
 
-Defined in: [core/dataManager.ts:66](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L66)
+Defined in: [core/dataManager.ts:64](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L64)
 
 #### Parameters
 
@@ -68,7 +68,7 @@ Defined in: [core/dataManager.ts:66](https://github.com/iptv-org/sdk/blob/master
 
 ##### requestConfig?
 
-`AxiosRequestConfig`\<`any`\>
+`AxiosRequestConfig`\<`any`, `any`\>
 
 #### Returns
 
@@ -82,11 +82,31 @@ Defined in: [core/dataManager.ts:66](https://github.com/iptv-org/sdk/blob/master
 loadFromDisk(): Promise<void>;
 ```
 
-Defined in: [core/dataManager.ts:100](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L100)
+Defined in: [core/dataManager.ts:98](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L98)
 
 #### Returns
 
 `Promise`\<`void`\>
+
+***
+
+### loadObjectFromDisk()
+
+```ts
+loadObjectFromDisk(basename: string): Promise<Record<string, string>>;
+```
+
+Defined in: [core/dataManager.ts:119](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L119)
+
+#### Parameters
+
+##### basename
+
+`string`
+
+#### Returns
+
+`Promise`\<`Record`\<`string`, `string`\>\>
 
 ***
 
@@ -96,7 +116,7 @@ Defined in: [core/dataManager.ts:100](https://github.com/iptv-org/sdk/blob/maste
 loadFileFromDisk(basename: string): Promise<object[]>;
 ```
 
-Defined in: [core/dataManager.ts:106](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L106)
+Defined in: [core/dataManager.ts:135](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L135)
 
 #### Parameters
 
@@ -114,11 +134,11 @@ Defined in: [core/dataManager.ts:106](https://github.com/iptv-org/sdk/blob/maste
 
 ```ts
 downloadToMemory(config?: {
-  request?: AxiosRequestConfig<any>;
+  request?: AxiosRequestConfig<any, any>;
 }): Promise<void>;
 ```
 
-Defined in: [core/dataManager.ts:124](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L124)
+Defined in: [core/dataManager.ts:153](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L153)
 
 #### Parameters
 
@@ -126,7 +146,7 @@ Defined in: [core/dataManager.ts:124](https://github.com/iptv-org/sdk/blob/maste
 
 ###### request?
 
-`AxiosRequestConfig`\<`any`\>
+`AxiosRequestConfig`\<`any`, `any`\>
 
 #### Returns
 
@@ -140,7 +160,7 @@ Defined in: [core/dataManager.ts:124](https://github.com/iptv-org/sdk/blob/maste
 loadFromMemory(): void;
 ```
 
-Defined in: [core/dataManager.ts:139](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L139)
+Defined in: [core/dataManager.ts:197](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L197)
 
 #### Returns
 
@@ -154,7 +174,7 @@ Defined in: [core/dataManager.ts:139](https://github.com/iptv-org/sdk/blob/maste
 processData(): void;
 ```
 
-Defined in: [core/dataManager.ts:143](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L143)
+Defined in: [core/dataManager.ts:201](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L201)
 
 #### Returns
 
@@ -165,14 +185,14 @@ Defined in: [core/dataManager.ts:143](https://github.com/iptv-org/sdk/blob/maste
 ### getProcessedData()
 
 ```ts
-getProcessedData(): ProcessedData;
+getProcessedData(): Store;
 ```
 
-Defined in: [core/dataManager.ts:147](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L147)
+Defined in: [core/dataManager.ts:205](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L205)
 
 #### Returns
 
-[`ProcessedData`](../@iptv-org/namespaces/Types/type-aliases/ProcessedData.md)
+[`Store`](../@iptv-org/namespaces/Types/type-aliases/Store.md)
 
 ***
 
@@ -182,7 +202,7 @@ Defined in: [core/dataManager.ts:147](https://github.com/iptv-org/sdk/blob/maste
 getRawData(): RawData;
 ```
 
-Defined in: [core/dataManager.ts:168](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L168)
+Defined in: [core/dataManager.ts:209](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L209)
 
 #### Returns
 
@@ -196,7 +216,7 @@ Defined in: [core/dataManager.ts:168](https://github.com/iptv-org/sdk/blob/maste
 setRawData(rawData: RawData): void;
 ```
 
-Defined in: [core/dataManager.ts:172](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L172)
+Defined in: [core/dataManager.ts:213](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L213)
 
 #### Parameters
 

@@ -48,18 +48,6 @@ Defined in: [models/city.ts:12](https://github.com/iptv-org/sdk/blob/master/src/
 
 ***
 
-### name
-
-```ts
-name: string;
-```
-
-Defined in: [models/city.ts:14](https://github.com/iptv-org/sdk/blob/master/src/models/city.ts#L14)
-
-City name
-
-***
-
 ### code
 
 ```ts
@@ -82,6 +70,22 @@ Defined in: [models/city.ts:18](https://github.com/iptv-org/sdk/blob/master/src/
 
 ID of this city in [Wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page)
 
+## Accessors
+
+### name
+
+#### Get Signature
+
+```ts
+get name(): string;
+```
+
+Defined in: [models/city.ts:28](https://github.com/iptv-org/sdk/blob/master/src/models/city.ts#L28)
+
+##### Returns
+
+`string`
+
 ## Methods
 
 ### getCountry()
@@ -90,7 +94,7 @@ ID of this city in [Wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page)
 getCountry(): Country | undefined;
 ```
 
-Defined in: [models/city.ts:29](https://github.com/iptv-org/sdk/blob/master/src/models/city.ts#L29)
+Defined in: [models/city.ts:35](https://github.com/iptv-org/sdk/blob/master/src/models/city.ts#L35)
 
 #### Returns
 
@@ -106,7 +110,7 @@ Country in which the city is located
 getSubdivision(): Subdivision | undefined;
 ```
 
-Defined in: [models/city.ts:34](https://github.com/iptv-org/sdk/blob/master/src/models/city.ts#L34)
+Defined in: [models/city.ts:40](https://github.com/iptv-org/sdk/blob/master/src/models/city.ts#L40)
 
 #### Returns
 
@@ -122,7 +126,7 @@ Subdivision in which the city is located
 getRegions(): Collection<Region>;
 ```
 
-Defined in: [models/city.ts:41](https://github.com/iptv-org/sdk/blob/master/src/models/city.ts#L41)
+Defined in: [models/city.ts:47](https://github.com/iptv-org/sdk/blob/master/src/models/city.ts#L47)
 
 #### Returns
 
@@ -138,7 +142,7 @@ List of regions in which the city is located
 toJSON(): string;
 ```
 
-Defined in: [models/city.ts:46](https://github.com/iptv-org/sdk/blob/master/src/models/city.ts#L46)
+Defined in: [models/city.ts:52](https://github.com/iptv-org/sdk/blob/master/src/models/city.ts#L52)
 
 #### Returns
 
@@ -154,7 +158,7 @@ JSON version of all data
 toObject(): CityData;
 ```
 
-Defined in: [models/city.ts:51](https://github.com/iptv-org/sdk/blob/master/src/models/city.ts#L51)
+Defined in: [models/city.ts:57](https://github.com/iptv-org/sdk/blob/master/src/models/city.ts#L57)
 
 #### Returns
 

@@ -1,6 +1,6 @@
 # Class: Client
 
-Defined in: [core/client.ts:9](https://github.com/iptv-org/sdk/blob/master/src/core/client.ts#L9)
+Defined in: [core/client.ts:10](https://github.com/iptv-org/sdk/blob/master/src/core/client.ts#L10)
 
 ## Constructors
 
@@ -9,16 +9,21 @@ Defined in: [core/client.ts:9](https://github.com/iptv-org/sdk/blob/master/src/c
 ```ts
 new Client(options?: {
   dataDir?: string;
+  locale?: string;
 }): Client;
 ```
 
-Defined in: [core/client.ts:14](https://github.com/iptv-org/sdk/blob/master/src/core/client.ts#L14)
+Defined in: [core/client.ts:15](https://github.com/iptv-org/sdk/blob/master/src/core/client.ts#L15)
 
 #### Parameters
 
 ##### options?
 
 ###### dataDir?
+
+`string`
+
+###### locale?
 
 `string`
 
@@ -34,7 +39,27 @@ Defined in: [core/client.ts:14](https://github.com/iptv-org/sdk/blob/master/src/
 load(): Promise<void>;
 ```
 
-Defined in: [core/client.ts:20](https://github.com/iptv-org/sdk/blob/master/src/core/client.ts#L20)
+Defined in: [core/client.ts:22](https://github.com/iptv-org/sdk/blob/master/src/core/client.ts#L22)
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### setLocale()
+
+```ts
+setLocale(locale: string): Promise<void>;
+```
+
+Defined in: [core/client.ts:40](https://github.com/iptv-org/sdk/blob/master/src/core/client.ts#L40)
+
+#### Parameters
+
+##### locale
+
+`string`
 
 #### Returns
 
@@ -48,7 +73,7 @@ Defined in: [core/client.ts:20](https://github.com/iptv-org/sdk/blob/master/src/
 getData(): ProcessedData;
 ```
 
-Defined in: [core/client.ts:46](https://github.com/iptv-org/sdk/blob/master/src/core/client.ts#L46)
+Defined in: [core/client.ts:56](https://github.com/iptv-org/sdk/blob/master/src/core/client.ts#L56)
 
 #### Returns
 
@@ -62,7 +87,7 @@ Defined in: [core/client.ts:46](https://github.com/iptv-org/sdk/blob/master/src/
 searchChannels(query: string): Collection<Channel>;
 ```
 
-Defined in: [core/client.ts:50](https://github.com/iptv-org/sdk/blob/master/src/core/client.ts#L50)
+Defined in: [core/client.ts:60](https://github.com/iptv-org/sdk/blob/master/src/core/client.ts#L60)
 
 #### Parameters
 

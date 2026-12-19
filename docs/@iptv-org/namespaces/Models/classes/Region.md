@@ -36,18 +36,6 @@ Code of the region
 
 ***
 
-### name
-
-```ts
-name: string;
-```
-
-Defined in: [models/region.ts:10](https://github.com/iptv-org/sdk/blob/master/src/models/region.ts#L10)
-
-Full name of the region
-
-***
-
 ### countries
 
 ```ts
@@ -58,6 +46,22 @@ Defined in: [models/region.ts:12](https://github.com/iptv-org/sdk/blob/master/sr
 
 List of countries in the region
 
+## Accessors
+
+### name
+
+#### Get Signature
+
+```ts
+get name(): string;
+```
+
+Defined in: [models/region.ts:20](https://github.com/iptv-org/sdk/blob/master/src/models/region.ts#L20)
+
+##### Returns
+
+`string`
+
 ## Methods
 
 ### getRegions()
@@ -66,7 +70,7 @@ List of countries in the region
 getRegions(): Collection<Region>;
 ```
 
-Defined in: [models/region.ts:21](https://github.com/iptv-org/sdk/blob/master/src/models/region.ts#L21)
+Defined in: [models/region.ts:27](https://github.com/iptv-org/sdk/blob/master/src/models/region.ts#L27)
 
 #### Returns
 
@@ -82,7 +86,7 @@ List of regions related to the region
 getCountries(): Collection<Country>;
 ```
 
-Defined in: [models/region.ts:31](https://github.com/iptv-org/sdk/blob/master/src/models/region.ts#L31)
+Defined in: [models/region.ts:37](https://github.com/iptv-org/sdk/blob/master/src/models/region.ts#L37)
 
 #### Returns
 
@@ -98,7 +102,7 @@ List of country of the region
 getSubdivisions(): Collection<Subdivision>;
 ```
 
-Defined in: [models/region.ts:42](https://github.com/iptv-org/sdk/blob/master/src/models/region.ts#L42)
+Defined in: [models/region.ts:48](https://github.com/iptv-org/sdk/blob/master/src/models/region.ts#L48)
 
 #### Returns
 
@@ -114,7 +118,7 @@ List of subdivisions of the region
 getCities(): Collection<City>;
 ```
 
-Defined in: [models/region.ts:52](https://github.com/iptv-org/sdk/blob/master/src/models/region.ts#L52)
+Defined in: [models/region.ts:58](https://github.com/iptv-org/sdk/blob/master/src/models/region.ts#L58)
 
 #### Returns
 
@@ -130,7 +134,7 @@ List of cities of the region
 toJSON(): string;
 ```
 
-Defined in: [models/region.ts:62](https://github.com/iptv-org/sdk/blob/master/src/models/region.ts#L62)
+Defined in: [models/region.ts:68](https://github.com/iptv-org/sdk/blob/master/src/models/region.ts#L68)
 
 #### Returns
 
@@ -146,7 +150,7 @@ JSON version of all data
 toObject(): RegionData;
 ```
 
-Defined in: [models/region.ts:67](https://github.com/iptv-org/sdk/blob/master/src/models/region.ts#L67)
+Defined in: [models/region.ts:73](https://github.com/iptv-org/sdk/blob/master/src/models/region.ts#L73)
 
 #### Returns
 

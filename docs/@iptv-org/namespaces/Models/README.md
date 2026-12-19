@@ -13,6 +13,7 @@
 - [Guide](classes/Guide.md)
 - [Language](classes/Language.md)
 - [Locale](classes/Locale.md)
+- [LocaleNamespace](classes/LocaleNamespace.md)
 - [Logo](classes/Logo.md)
 - [Region](classes/Region.md)
 - [Stream](classes/Stream.md)

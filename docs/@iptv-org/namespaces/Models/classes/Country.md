@@ -24,18 +24,6 @@ Defined in: [models/country.ts:19](https://github.com/iptv-org/sdk/blob/master/s
 
 ## Properties
 
-### name
-
-```ts
-name: string;
-```
-
-Defined in: [models/country.ts:11](https://github.com/iptv-org/sdk/blob/master/src/models/country.ts#L11)
-
-Name of the country
-
-***
-
 ### code
 
 ```ts
@@ -70,6 +58,22 @@ Defined in: [models/country.ts:17](https://github.com/iptv-org/sdk/blob/master/s
 
 Country flag emoji
 
+## Accessors
+
+### name
+
+#### Get Signature
+
+```ts
+get name(): string;
+```
+
+Defined in: [models/country.ts:26](https://github.com/iptv-org/sdk/blob/master/src/models/country.ts#L26)
+
+##### Returns
+
+`string`
+
 ## Methods
 
 ### getLanguages()
@@ -78,7 +82,7 @@ Country flag emoji
 getLanguages(): Collection<Language>;
 ```
 
-Defined in: [models/country.ts:27](https://github.com/iptv-org/sdk/blob/master/src/models/country.ts#L27)
+Defined in: [models/country.ts:33](https://github.com/iptv-org/sdk/blob/master/src/models/country.ts#L33)
 
 #### Returns
 
@@ -94,7 +98,7 @@ List of official languages of the country
 getChannels(): Collection<Channel>;
 ```
 
-Defined in: [models/country.ts:40](https://github.com/iptv-org/sdk/blob/master/src/models/country.ts#L40)
+Defined in: [models/country.ts:46](https://github.com/iptv-org/sdk/blob/master/src/models/country.ts#L46)
 
 #### Returns
 
@@ -110,7 +114,7 @@ List of channels broadcast from the country
 getRegions(): Collection<Region>;
 ```
 
-Defined in: [models/country.ts:45](https://github.com/iptv-org/sdk/blob/master/src/models/country.ts#L45)
+Defined in: [models/country.ts:51](https://github.com/iptv-org/sdk/blob/master/src/models/country.ts#L51)
 
 #### Returns
 
@@ -126,7 +130,7 @@ List of regions that include the country
 getSubdivisions(): Collection<Subdivision>;
 ```
 
-Defined in: [models/country.ts:52](https://github.com/iptv-org/sdk/blob/master/src/models/country.ts#L52)
+Defined in: [models/country.ts:56](https://github.com/iptv-org/sdk/blob/master/src/models/country.ts#L56)
 
 #### Returns
 
@@ -142,7 +146,7 @@ List of subdivisions of the country
 getCities(): Collection<City>;
 ```
 
-Defined in: [models/country.ts:59](https://github.com/iptv-org/sdk/blob/master/src/models/country.ts#L59)
+Defined in: [models/country.ts:63](https://github.com/iptv-org/sdk/blob/master/src/models/country.ts#L63)
 
 #### Returns
 
@@ -158,7 +162,7 @@ List of cities of the country
 toJSON(): string;
 ```
 
-Defined in: [models/country.ts:64](https://github.com/iptv-org/sdk/blob/master/src/models/country.ts#L64)
+Defined in: [models/country.ts:68](https://github.com/iptv-org/sdk/blob/master/src/models/country.ts#L68)
 
 #### Returns
 
@@ -174,7 +178,7 @@ JSON version of all data
 toObject(): CountryData;
 ```
 
-Defined in: [models/country.ts:69](https://github.com/iptv-org/sdk/blob/master/src/models/country.ts#L69)
+Defined in: [models/country.ts:73](https://github.com/iptv-org/sdk/blob/master/src/models/country.ts#L73)
 
 #### Returns
 

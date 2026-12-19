@@ -1,6 +1,6 @@
 # Class: Category
 
-Defined in: [models/category.ts:3](https://github.com/iptv-org/sdk/blob/master/src/models/category.ts#L3)
+Defined in: [models/category.ts:4](https://github.com/iptv-org/sdk/blob/master/src/models/category.ts#L4)
 
 ## Constructors
 
@@ -10,7 +10,7 @@ Defined in: [models/category.ts:3](https://github.com/iptv-org/sdk/blob/master/s
 new Category(data: CategoryData): Category;
 ```
 
-Defined in: [models/category.ts:11](https://github.com/iptv-org/sdk/blob/master/src/models/category.ts#L11)
+Defined in: [models/category.ts:12](https://github.com/iptv-org/sdk/blob/master/src/models/category.ts#L12)
 
 #### Parameters
 
@@ -30,33 +30,41 @@ Defined in: [models/category.ts:11](https://github.com/iptv-org/sdk/blob/master/
 id: string;
 ```
 
-Defined in: [models/category.ts:5](https://github.com/iptv-org/sdk/blob/master/src/models/category.ts#L5)
+Defined in: [models/category.ts:6](https://github.com/iptv-org/sdk/blob/master/src/models/category.ts#L6)
 
 Category ID
 
-***
+## Accessors
 
 ### name
 
+#### Get Signature
+
 ```ts
-name: string;
+get name(): string;
 ```
 
-Defined in: [models/category.ts:7](https://github.com/iptv-org/sdk/blob/master/src/models/category.ts#L7)
+Defined in: [models/category.ts:18](https://github.com/iptv-org/sdk/blob/master/src/models/category.ts#L18)
 
-Name of the category
+##### Returns
+
+`string`
 
 ***
 
 ### description
 
+#### Get Signature
+
 ```ts
-description: string;
+get description(): string;
 ```
 
-Defined in: [models/category.ts:9](https://github.com/iptv-org/sdk/blob/master/src/models/category.ts#L9)
+Defined in: [models/category.ts:24](https://github.com/iptv-org/sdk/blob/master/src/models/category.ts#L24)
 
-Short description of the category
+##### Returns
+
+`string`
 
 ## Methods
 
@@ -66,7 +74,7 @@ Short description of the category
 toJSON(): string;
 ```
 
-Defined in: [models/category.ts:18](https://github.com/iptv-org/sdk/blob/master/src/models/category.ts#L18)
+Defined in: [models/category.ts:31](https://github.com/iptv-org/sdk/blob/master/src/models/category.ts#L31)
 
 #### Returns
 
@@ -82,7 +90,7 @@ JSON version of all data
 toObject(): CategoryData;
 ```
 
-Defined in: [models/category.ts:23](https://github.com/iptv-org/sdk/blob/master/src/models/category.ts#L23)
+Defined in: [models/category.ts:36](https://github.com/iptv-org/sdk/blob/master/src/models/category.ts#L36)
 
 #### Returns
 
