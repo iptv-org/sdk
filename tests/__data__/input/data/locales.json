@@ -9,5 +9,25 @@
       "categories",
       "regions"
     ]
+  },
+  {
+    "code": "en",
+    "name": "English",
+    "language": "eng",
+    "country": null,
+    "script": null,
+    "namespaces": [
+      "categories"
+    ]
+  },
+  {
+    "code": "es",
+    "name": "Spanish",
+    "language": "spa",
+    "country": null,
+    "script": null,
+    "namespaces": [
+      "categories"
+    ]
   }
 ]
