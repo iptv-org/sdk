@@ -17,12 +17,16 @@ const files = [
   'feeds',
   'guides',
   'languages',
-  'locales',
   'logos',
   'regions',
   'streams',
   'subdivisions',
-  'timezones'
+  'timezones',
+  'locales',
+  'locales/en/categories',
+  'locales/es/categories',
+  'locales/zh-Hant-HK/categories',
+  'locales/zh-Hant-HK/regions'
 ]
 
 const restHandlers = files.map((basename: string) => {
@@ -65,10 +69,37 @@ beforeEach(() => {})
 afterEach(() => server.resetHandlers())
 
 describe('Client', () => {
-  test('getData()', () => {
-    const { countries } = client.getData()
+  describe('getData()', () => {
+    it('return data', () => {
+      const { countries } = client.getData()
 
-    expect(countries.count() > 0).toBe(true)
+      expect(countries.count() > 0).toBe(true)
+    })
+
+    it('return data in Spanish language', () => {
+      client.setLocale('es')
+
+      const { categories } = client.getData()
+
+      expect(categories.first()).toMatchObject({
+        id: 'auto',
+        name: 'Motor',
+        description: 'Programación relacionada con coches, motocicletas y otros vehículos'
+      })
+    })
+
+    it('return data in default language if locale is missing', () => {
+      client.setLocale('zh-Hant-HK')
+      const { categories } = client.getData()
+
+      expect(categories.first().name).toBe('Auto')
+    })
+
+    it('return data in default language if namespace is missing', () => {
+      const { regions } = client.getData()
+
+      expect(regions.first().name).toBe('Africa')
+    })
   })
 
   describe('searchChannels()', () => {

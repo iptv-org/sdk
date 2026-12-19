@@ -19,12 +19,16 @@ describe('DataManager', () => {
     'feeds',
     'guides',
     'languages',
-    'locales',
     'logos',
     'regions',
     'streams',
     'subdivisions',
-    'timezones'
+    'timezones',
+    'locales',
+    'locales/en/categories',
+    'locales/es/categories',
+    'locales/zh-Hant-HK/categories',
+    'locales/zh-Hant-HK/regions'
   ]
 
   const restHandlers = files.map((basename: string) => {
@@ -57,8 +61,13 @@ describe('DataManager', () => {
     files.forEach((basename: string) => {
       const filepath = `./tests/__data__/output/temp/${basename}.json`
       const content = getContent(filepath)
-      expect(content.length > 0, filepath).toBe(true)
-      expect(Array.isArray(content), filepath).toBe(true)
+
+      if (basename.startsWith('locales/')) {
+        expect(typeof content === 'object' && !Array.isArray(content), filepath).toBe(true)
+      } else {
+        expect(Array.isArray(content), filepath).toBe(true)
+        expect(content.length > 0, filepath).toBe(true)
+      }
     })
   })
 
@@ -85,13 +94,18 @@ describe('DataManager', () => {
   test('downloadToMemory()', async () => {
     await manager.downloadToMemory()
 
-    const data = manager.getRawData() as Record<string, any[]>
+    const data = manager.getRawData() as Record<string, any>
 
-    files.forEach((basename: string) => {
-      const content = data[basename]
-      expect(Array.isArray(content), basename).toBe(true)
-      expect(content.length > 0, basename).toBe(true)
-    })
+    files
+      .filter((basename: string) => !basename.startsWith('locales/'))
+      .forEach((basename: string) => {
+        const content = data[basename]
+        expect(Array.isArray(content), basename).toBe(true)
+        expect(content.length > 0, basename).toBe(true)
+      })
+
+    expect(Array.isArray(data.localeNamespaces)).toBe(true)
+    expect(data.localeNamespaces.length).toBe(4)
   })
 
   test('loadFromMemory()', async () => {
