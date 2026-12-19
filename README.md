@@ -92,6 +92,32 @@ console.log(channels)
 
 A complete list of available methods can be found in the [documentation](docs/@iptv-org/namespaces/Models/README.md).
 
+### Change locale
+
+```js
+import sdk from '@iptv-org/sdk'
+
+const client = new sdk.Client({ locale: 'es' })
+
+// or client.setLocale('es')
+
+await client.load()
+
+const { categories } = client.getData()
+
+console.log(categories.first())
+```
+
+Results:
+
+```jsonc
+{
+  "id": "auto",
+  "name": "Motor",
+  "description": "Programación relacionada con coches, motocicletas y otros vehículos"
+}
+```
+
 ### Search channels
 
 ```js
