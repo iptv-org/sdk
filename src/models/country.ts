@@ -49,21 +49,19 @@ export class Country {
 
   /** @returns List of regions that include the country */
   getRegions(): Collection<Region> {
-    return store.regions
-      .filter(region => region.countries.includes(this.code))
-      .map<Region>(data => new Region(data))
+    return store.regions.filter((region: Region) => region.countries.includes(this.code))
   }
 
   /** @returns List of subdivisions of the country */
   getSubdivisions(): Collection<Subdivision> {
-    return store.subdivisions
-      .filter(subdivision => subdivision.country === this.code)
-      .map<Subdivision>(data => new Subdivision(data))
+    return store.subdivisions.filter(
+      (subdivision: Subdivision) => subdivision.country === this.code
+    )
   }
 
   /** @returns List of cities of the country */
   getCities(): Collection<City> {
-    return store.cities.filter(city => city.country === this.code)
+    return store.cities.filter((city: City) => city.country === this.code)
   }
 
   /** @returns JSON version of all data */

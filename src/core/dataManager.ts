@@ -1,26 +1,10 @@
 import axios, { type AxiosInstance, type AxiosRequestConfig } from 'axios'
 import type { ProcessedData, RawData } from '../types/dataProcessor'
 import { DataProcessor } from './dataProcessor'
-import { Collection, Dictionary } from '@freearhey/core'
+import type { LocaleData } from '../types'
 import doFetch from '@ntlab/sfetch'
 import { isNode } from '../utils'
-import {
-  BlocklistRecord,
-  Category,
-  Channel,
-  City,
-  Country,
-  Feed,
-  Guide,
-  Language,
-  Locale,
-  Logo,
-  Region,
-  Stream,
-  Subdivision,
-  Timezone
-} from '../models'
-import type { LocaleData } from '../types'
+import type { Store } from '../types/store'
 
 const files = [
   'blocklist',
@@ -41,7 +25,6 @@ const files = [
 
 export class DataManager {
   #rawData: RawData
-  #processedData?: ProcessedData
   #client: AxiosInstance
   #baseUrl: string
   #dataDir: string
@@ -144,9 +127,7 @@ export class DataManager {
       const content = fs.readFileSync(filepath, 'utf8')
 
       return JSON.parse(content)
-    } catch (err) {
-      console.error(err)
-
+    } catch {
       return {}
     }
   }
@@ -218,28 +199,11 @@ export class DataManager {
   }
 
   processData() {
-    this.#processedData = this.#dataProcessor.process(this.#rawData)
+    this.#dataProcessor.process(this.#rawData)
   }
 
-  getProcessedData(): ProcessedData {
-    return (
-      this.#processedData || {
-        blocklist: new Collection<BlocklistRecord>(),
-        categories: new Collection<Category>(),
-        channels: new Collection<Channel>(),
-        cities: new Collection<City>(),
-        countries: new Collection<Country>(),
-        feeds: new Collection<Feed>(),
-        guides: new Collection<Guide>(),
-        languages: new Collection<Language>(),
-        locales: new Collection<Locale>(),
-        logos: new Collection<Logo>(),
-        regions: new Collection<Region>(),
-        streams: new Collection<Stream>(),
-        subdivisions: new Collection<Subdivision>(),
-        timezones: new Collection<Timezone>()
-      }
-    )
+  getProcessedData(): Store {
+    return this.#dataProcessor.getProcessedData()
   }
 
   getRawData(): RawData {

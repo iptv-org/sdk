@@ -1,4 +1,4 @@
-import type { ProcessedData, RawData } from '../types/dataProcessor'
+import type { RawData } from '../types/dataProcessor'
 import { Collection } from '@freearhey/core'
 import i18next from 'i18next'
 import store from '../store'
@@ -19,9 +19,16 @@ import {
   Logo,
   LocaleNamespace
 } from '../models'
+import type { Store } from '../types/store'
 
 export class DataProcessor {
-  process(data: RawData): ProcessedData {
+  #processedData: Store = store
+
+  getProcessedData(): Store {
+    return this.#processedData
+  }
+
+  process(data: RawData) {
     const blocklist = new Collection(data.blocklist).map<BlocklistRecord>(
       data => new BlocklistRecord(data)
     )
@@ -68,10 +75,21 @@ export class DataProcessor {
     store.streamsGroupedById = streams.groupBy((stream: Stream) => stream.getId())
     store.subdivisionsKeyByCode = subdivisions.keyBy((subdivision: Subdivision) => subdivision.code)
     store.timezonesKeyById = timezones.keyBy((timezone: Timezone) => timezone.id)
+    store.blocklist = blocklist
+    store.categories = categories
+    store.channels = channels
     store.cities = cities
-    store.regions = regions
-    store.subdivisions = subdivisions
+    store.countries = countries
+    store.feeds = feeds
+    store.guides = guides
+    store.languages = languages
+    store.locales = locales
     store.localeNamespaces = localeNamespaces
+    store.logos = logos
+    store.regions = regions
+    store.streams = streams
+    store.subdivisions = subdivisions
+    store.timezones = timezones
 
     const resources: Record<string, Record<string, Record<string, string>>> = {}
     locales.forEach((locale: Locale) => {
@@ -90,21 +108,6 @@ export class DataProcessor {
     })
     store.i18n = i18n
 
-    return {
-      blocklist,
-      categories,
-      channels,
-      cities,
-      countries,
-      feeds,
-      guides,
-      languages,
-      locales,
-      logos,
-      regions,
-      streams,
-      subdivisions,
-      timezones
-    }
+    this.#processedData = store
   }
 }

@@ -45,7 +45,7 @@ export class City {
 
   /** @returns List of regions in which the city is located */
   getRegions(): Collection<Region> {
-    return store.regions.filter(region => region.countries.includes(this.country))
+    return store.regions.filter((region: Region) => region.countries.includes(this.country))
   }
 
   /** @returns JSON version of all data */
