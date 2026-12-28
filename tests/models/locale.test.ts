@@ -46,7 +46,7 @@ describe('Locale', () => {
       language: 'zho',
       country: 'HK',
       script: 'Hant',
-      namespaces: ['categories', 'regions']
+      namespaces: ['categories', 'regions', 'channels']
     })
   })
 })

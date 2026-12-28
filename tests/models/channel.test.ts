@@ -152,12 +152,12 @@ describe('Channel', () => {
   test('getSearchable()', () => {
     expect(channel.getSearchable()).toMatchObject({
       id: 'AndorraTV.ad',
-      name: 'Andorra TV',
-      alt_names: ['ATV'],
-      alt_name: ['ATV'],
-      network: 'Enlave',
-      owner: ['Disney'],
-      owners: ['Disney'],
+      name: ['Andorra TV', '安道尔电视台'],
+      alt_names: ['ATV', 'زاگرس 24'],
+      alt_name: ['ATV', 'زاگرس 24'],
+      network: ['Enlave', 'АБВ'],
+      owner: ['Disney', 'БОЛКАН МЮЗИК ЕООД'],
+      owners: ['Disney', 'БОЛКАН МЮЗИК ЕООД'],
       country: 'AD',
       category: ['animation', 'kids'],
       categories: ['animation', 'kids'],
@@ -181,7 +181,7 @@ describe('Channel', () => {
       timezones: ['America/Port_of_Spain'],
       _languageNames: ['Catalan'],
       _broadcastAreaNames: ['Canillo'],
-      _countryName: 'Andorra',
+      _countryName: ['Andorra'],
       _guideSiteNames: ['9 канал'],
       _streamTitles: ['Iman TV', 'ATV HD'],
       _streamUrls: [

@@ -26,7 +26,8 @@ const files = [
   'locales/en/categories',
   'locales/es/categories',
   'locales/zh-Hant-HK/categories',
-  'locales/zh-Hant-HK/regions'
+  'locales/zh-Hant-HK/regions',
+  'locales/zh-Hant-HK/channels'
 ]
 
 const restHandlers = files.map((basename: string) => {
@@ -441,6 +442,42 @@ describe('Client', () => {
 
     it('can find channel by city name', () => {
       let results = client.searchChannels('Canillo')
+
+      expect(results.count()).toBe(1)
+      expect(results.first()).toMatchObject({
+        id: 'AndorraTV.ad'
+      })
+    })
+
+    it('can find channel by its name in another language', () => {
+      let results = client.searchChannels('安道尔电视台')
+
+      expect(results.count()).toBe(1)
+      expect(results.first()).toMatchObject({
+        id: 'AndorraTV.ad'
+      })
+    })
+
+    it('can find channel by its alternative name in another language', () => {
+      let results = client.searchChannels('زاگرس 24')
+
+      expect(results.count()).toBe(1)
+      expect(results.first()).toMatchObject({
+        id: 'AndorraTV.ad'
+      })
+    })
+
+    it('can find channel by its network name in another language', () => {
+      let results = client.searchChannels('АБВ')
+
+      expect(results.count()).toBe(1)
+      expect(results.first()).toMatchObject({
+        id: 'AndorraTV.ad'
+      })
+    })
+
+    it('can find channel by its owner name in another language', () => {
+      let results = client.searchChannels('БОЛКАН')
 
       expect(results.count()).toBe(1)
       expect(results.first()).toMatchObject({

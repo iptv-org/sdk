@@ -28,7 +28,8 @@ describe('DataManager', () => {
     'locales/en/categories',
     'locales/es/categories',
     'locales/zh-Hant-HK/categories',
-    'locales/zh-Hant-HK/regions'
+    'locales/zh-Hant-HK/regions',
+    'locales/zh-Hant-HK/channels'
   ]
 
   const restHandlers = files.map((basename: string) => {
@@ -105,7 +106,7 @@ describe('DataManager', () => {
       })
 
     expect(Array.isArray(data.localeNamespaces)).toBe(true)
-    expect(data.localeNamespaces.length).toBe(4)
+    expect(data.localeNamespaces.length).toBe(5)
   })
 
   test('loadFromMemory()', async () => {
