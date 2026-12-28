@@ -11,6 +11,7 @@ import type { Guide } from './guide'
 import type { Feed } from './feed'
 import type { Logo } from './logo'
 import store from '../store'
+import type { Locale } from './locale'
 
 export class Channel {
   /** Unique channel ID */
@@ -166,16 +167,56 @@ export class Channel {
   }
 
   /** @returns Data used to search for the channel */
+  #collectStrings(key: string, defaultValue: string | string[] | null): string[] {
+    const initial = Array.isArray(defaultValue) ? defaultValue : defaultValue ? [defaultValue] : []
+    const values = new Set<string>(initial)
+
+    store.locales.forEach((locale: Locale) => {
+      if (!store.i18n.exists(key, { lng: locale.code })) return
+
+      const translated = store.i18n.t(key, {
+        lng: locale.code,
+        returnObjects: true
+      })
+
+      if (Array.isArray(translated)) {
+        translated.forEach(item => {
+          if (item) values.add(String(item))
+        })
+      } else if (typeof translated === 'string' && translated) {
+        values.add(translated)
+      }
+    })
+
+    return Array.from(values)
+  }
+
+  /** @returns Data used to search for the channel */
   getSearchable(): ChannelSearchableData {
+    const names = this.#collectStrings(`channels:${this.id}/name`, this.#name)
+    const altNames = this.#collectStrings(`channels:${this.id}/alt_names`, this.alt_names)
+    const networks = this.#collectStrings(`channels:${this.id}/network`, this.network)
+    const owners = this.#collectStrings(`channels:${this.id}/owners`, this.owners)
+
+    const categories = this.getCategories()
+    const categoryNames = new Collection<string>()
+    categories.forEach((category: Category) => {
+      this.#collectStrings(`categories:${category.id}/name`, category.name).forEach(name => {
+        categoryNames.add(name)
+      })
+    })
+
     const languages = this.getLanguages()
     const languageCodes = languages
       .map<string>((language: Language) => language.code)
       .filter(Boolean)
       .uniq()
-    const languageNames = languages
-      .map<string>((language: Language) => language.name)
-      .filter(Boolean)
-      .uniq()
+    const languageNames = new Collection<string>()
+    languages.forEach((language: Language) => {
+      this.#collectStrings(`languages:${language.code}/name`, language.name).forEach(name => {
+        languageNames.add(name)
+      })
+    })
 
     const timezones = this.getTimezones()
     const timezoneIds = timezones
@@ -194,10 +235,12 @@ export class Channel {
       .uniq()
 
     const feeds = this.getFeeds()
-    const feedNames = feeds
-      .map<string>((feed: Feed) => feed.name)
-      .filter(Boolean)
-      .uniq()
+    const feedNames = new Collection<string>()
+    feeds.forEach((feed: Feed) => {
+      this.#collectStrings(`feeds:${feed.channel}/${feed.id}/name`, feed.name).forEach(name => {
+        feedNames.add(name)
+      })
+    })
     const feedAltNames = new Collection<string>()
     this.getFeeds().forEach((feed: Feed) => {
       feedAltNames.concat(new Collection(feed.alt_names))
@@ -230,22 +273,38 @@ export class Channel {
 
     const broadcastAreaCodes = this.getBroadcastAreaCodes()
     const broadcastAreaNames = new Collection<string>()
+    const nsMap: Record<string, string> = {
+      r: 'regions',
+      c: 'countries',
+      s: 'subdivisions',
+      ct: 'cities'
+    }
     this.getBroadcastAreaLocations().forEach((location: BroadcastAreaLocation) => {
-      const name = location.getName()
-      if (name) broadcastAreaNames.add(name)
+      const [prefix, code] = location.code.split('/')
+      const ns = nsMap[prefix]
+      const defaultName = location.getName()
+      if (ns && code) {
+        this.#collectStrings(`${ns}:${code}/name`, defaultName).forEach(name => {
+          broadcastAreaNames.add(name)
+        })
+      } else if (defaultName) {
+        broadcastAreaNames.add(defaultName)
+      }
     })
 
     const country = this.getCountry()
-    const countryName = country ? country.name : ''
+    const countryName = country
+      ? this.#collectStrings(`countries:${country.code}/name`, country.name)
+      : []
 
     return {
       id: this.id,
-      name: this.name,
-      alt_names: this.alt_names,
-      alt_name: this.alt_names,
-      network: this.network || '',
-      owner: this.owners,
-      owners: this.owners,
+      name: names,
+      alt_names: altNames,
+      alt_name: altNames,
+      network: networks,
+      owner: owners,
+      owners: owners,
       country: this.country,
       category: this.categories,
       categories: this.categories,
@@ -267,17 +326,18 @@ export class Channel {
       timezone: timezoneIds.all(),
       timezones: timezoneIds.all(),
       broadcast_area: broadcastAreaCodes.all(),
-      _languageNames: languageNames.all(),
+      _categoryNames: categoryNames.uniq().all(),
+      _languageNames: languageNames.uniq().all(),
       _countryName: countryName,
       _guideSites: guideSites.all(),
       _guideSiteNames: guideSiteNames.all(),
       _streamTitles: streamTitles.all(),
       _streamUrls: streamUrls.all(),
       _streamIds: streamIds.all(),
-      _feedNames: feedNames.all(),
+      _feedNames: feedNames.uniq().all(),
       _feedAltNames: feedAltNames.all(),
       _logoUrls: logoUrls.all(),
-      _broadcastAreaNames: broadcastAreaNames.all()
+      _broadcastAreaNames: broadcastAreaNames.uniq().all()
     }
   }
 

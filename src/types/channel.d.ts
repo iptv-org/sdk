@@ -1,9 +1,9 @@
 export type ChannelSearchableData = {
   id: string
-  name: string
+  name: string[]
   alt_names: string[]
   alt_name: string[]
-  network: string
+  network: string[]
   owner: string[]
   owners: string[]
   country: string
@@ -27,9 +27,10 @@ export type ChannelSearchableData = {
   formats: string[]
   timezone: string[]
   timezones: string[]
+  _categoryNames: string[]
   _languageNames: string[]
   _broadcastAreaNames: string[]
-  _countryName: string
+  _countryName: string[]
   _guideSites: string[]
   _guideSiteNames: string[]
   _streamTitles: string[]

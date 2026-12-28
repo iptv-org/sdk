@@ -41,7 +41,6 @@ export class Client {
     store.locale = locale
     if (store.i18n) {
       await store.i18n.changeLanguage(locale)
-      this.#buildSearchIndex()
     }
   }
 
