@@ -184,7 +184,9 @@ export class Channel {
     const values = new Set<string>(initial)
 
     const colonIdx = key.indexOf(':')
-    const resources = store.i18n?.store?.data
+    const resources = store.i18n?.store?.data as
+      | Record<string, Record<string, Record<string, unknown>>>
+      | undefined
     if (colonIdx !== -1 && resources) {
       const ns = key.slice(0, colonIdx)
       const entryKey = key.slice(colonIdx + 1)
