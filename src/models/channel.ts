@@ -167,7 +167,7 @@ export class Channel {
   }
 
   /** @returns Data used to search for the channel */
-  #collectStrings(key: string, defaultValue: string | string[] | null): string[] {
+  #collectStrings(key: string, defaultValue?: string | string[] | null): string[] {
     const initial = Array.isArray(defaultValue) ? defaultValue : defaultValue ? [defaultValue] : []
     const values = new Set<string>(initial)
 
