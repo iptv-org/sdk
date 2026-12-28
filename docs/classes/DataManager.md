@@ -96,7 +96,7 @@ Defined in: [core/dataManager.ts:98](https://github.com/iptv-org/sdk/blob/master
 loadObjectFromDisk(basename: string): Promise<Record<string, string>>;
 ```
 
-Defined in: [core/dataManager.ts:119](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L119)
+Defined in: [core/dataManager.ts:141](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L141)
 
 #### Parameters
 
@@ -116,7 +116,7 @@ Defined in: [core/dataManager.ts:119](https://github.com/iptv-org/sdk/blob/maste
 loadFileFromDisk(basename: string): Promise<object[]>;
 ```
 
-Defined in: [core/dataManager.ts:135](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L135)
+Defined in: [core/dataManager.ts:157](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L157)
 
 #### Parameters
 
@@ -138,7 +138,7 @@ downloadToMemory(config?: {
 }): Promise<void>;
 ```
 
-Defined in: [core/dataManager.ts:153](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L153)
+Defined in: [core/dataManager.ts:175](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L175)
 
 #### Parameters
 
@@ -160,7 +160,7 @@ Defined in: [core/dataManager.ts:153](https://github.com/iptv-org/sdk/blob/maste
 loadFromMemory(): void;
 ```
 
-Defined in: [core/dataManager.ts:197](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L197)
+Defined in: [core/dataManager.ts:219](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L219)
 
 #### Returns
 
@@ -174,7 +174,7 @@ Defined in: [core/dataManager.ts:197](https://github.com/iptv-org/sdk/blob/maste
 processData(): void;
 ```
 
-Defined in: [core/dataManager.ts:201](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L201)
+Defined in: [core/dataManager.ts:223](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L223)
 
 #### Returns
 
@@ -188,7 +188,7 @@ Defined in: [core/dataManager.ts:201](https://github.com/iptv-org/sdk/blob/maste
 getProcessedData(): Store;
 ```
 
-Defined in: [core/dataManager.ts:205](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L205)
+Defined in: [core/dataManager.ts:227](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L227)
 
 #### Returns
 
@@ -202,7 +202,7 @@ Defined in: [core/dataManager.ts:205](https://github.com/iptv-org/sdk/blob/maste
 getRawData(): RawData;
 ```
 
-Defined in: [core/dataManager.ts:209](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L209)
+Defined in: [core/dataManager.ts:231](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L231)
 
 #### Returns
 
@@ -216,7 +216,7 @@ Defined in: [core/dataManager.ts:209](https://github.com/iptv-org/sdk/blob/maste
 setRawData(rawData: RawData): void;
 ```
 
-Defined in: [core/dataManager.ts:213](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L213)
+Defined in: [core/dataManager.ts:235](https://github.com/iptv-org/sdk/blob/master/src/core/dataManager.ts#L235)
 
 #### Parameters
 

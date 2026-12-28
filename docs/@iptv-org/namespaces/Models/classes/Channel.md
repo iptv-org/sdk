@@ -418,7 +418,7 @@ List of records in the blocklist associated with the channel
 getSearchable(): ChannelSearchableData;
 ```
 
-Defined in: [models/channel.ts:195](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L195)
+Defined in: [models/channel.ts:212](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L212)
 
 #### Returns
 
@@ -434,7 +434,7 @@ Data used to search for the channel
 toJSON(): string;
 ```
 
-Defined in: [models/channel.ts:345](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L345)
+Defined in: [models/channel.ts:362](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L362)
 
 #### Returns
 
@@ -450,7 +450,7 @@ JSON version of all data
 toObject(): ChannelData;
 ```
 
-Defined in: [models/channel.ts:350](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L350)
+Defined in: [models/channel.ts:367](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L367)
 
 #### Returns
 
