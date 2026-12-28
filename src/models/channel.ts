@@ -166,27 +166,42 @@ export class Channel {
     return new Collection<BlocklistRecord>(store.blocklistRecordsGroupedByChannel.get(this.id))
   }
 
-  /** @returns Data used to search for the channel */
-  #collectStrings(key: string, defaultValue?: string | string[] | null): string[] {
+  #collectStrings(
+    key: string,
+    defaultValue?: string | string[] | null,
+    translationMap?: Map<string, string[]>
+  ): string[] {
+    if (translationMap) {
+      const translated = translationMap.get(key)
+      if (!defaultValue) return translated ? [...translated] : []
+      const initial = Array.isArray(defaultValue) ? defaultValue : [defaultValue]
+      return translated && translated.length > 0
+        ? Array.from(new Set([...initial, ...translated]))
+        : initial
+    }
+
     const initial = Array.isArray(defaultValue) ? defaultValue : defaultValue ? [defaultValue] : []
     const values = new Set<string>(initial)
 
-    store.locales.forEach((locale: Locale) => {
-      if (!store.i18n.exists(key, { lng: locale.code })) return
+    const colonIdx = key.indexOf(':')
+    const resources = store.i18n?.store?.data
+    if (colonIdx !== -1 && resources) {
+      const ns = key.slice(0, colonIdx)
+      const entryKey = key.slice(colonIdx + 1)
 
-      const translated = store.i18n.t(key, {
-        lng: locale.code,
-        returnObjects: true
-      })
+      for (const localeCode of Object.keys(resources)) {
+        const translated = resources[localeCode]?.[ns]?.[entryKey]
+        if (!translated) continue
 
-      if (Array.isArray(translated)) {
-        translated.forEach(item => {
-          if (item) values.add(String(item))
-        })
-      } else if (typeof translated === 'string' && translated) {
-        values.add(translated)
+        if (Array.isArray(translated)) {
+          for (let i = 0; i < translated.length; i++) {
+            if (translated[i]) values.add(String(translated[i]))
+          }
+        } else if (typeof translated === 'string') {
+          values.add(translated)
+        }
       }
-    })
+    }
 
     return Array.from(values)
   }

@@ -96,24 +96,46 @@ export class DataManager {
   }
 
   async loadFromDisk() {
-    for (const basename of files) {
-      this.#rawData[basename] = await this.loadFileFromDisk(basename)
+    if (!isNode()) throw new Error('Node.js is required to load files from the disk.')
+
+    const [fs, path] = await Promise.all([import('node:fs/promises'), import('node:path')])
+
+    const readJson = async <T>(basename: string, fallback: T): Promise<T> => {
+      try {
+        const filepath = path.resolve(this.#dataDir, `${basename}.json`)
+        const content = await fs.readFile(filepath, 'utf8')
+        return JSON.parse(content) as T
+      } catch {
+        return fallback
+      }
     }
+
+    await Promise.all(
+      files.map(async basename => {
+        this.#rawData[basename] = await readJson<object[]>(basename, [])
+      })
+    )
 
     this.#rawData.localeNamespaces = []
     const locales = (this.#rawData.locales || []) as LocaleData[]
+    const tasks: Promise<void>[] = []
 
     for (const locale of locales) {
       if (!locale.namespaces?.length) continue
       for (const name of locale.namespaces) {
-        const strings = await this.loadObjectFromDisk(`locales/${locale.code}/${name}`)
-        this.#rawData.localeNamespaces.push({
-          locale: locale.code,
-          name,
-          strings
-        })
+        tasks.push(
+          readJson<Record<string, string>>(`locales/${locale.code}/${name}`, {}).then(strings => {
+            this.#rawData.localeNamespaces!.push({
+              locale: locale.code,
+              name,
+              strings
+            })
+          })
+        )
       }
     }
+
+    await Promise.all(tasks)
   }
 
   async loadObjectFromDisk(basename: string): Promise<Record<string, string>> {

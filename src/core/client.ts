@@ -48,8 +48,49 @@ export class Client {
     const channels = this.getData()?.channels
     if (!channels) return
 
-    const searchableData = channels.map((channel: Channel) => channel.getSearchable())
+    const translationMap = this.#buildTranslationMap()
+    const searchableData = channels.map((channel: Channel) => channel.getSearchable(translationMap))
     this.#searchIndex = SearchEngine.createIndex<ChannelSearchableData>(searchableData.all())
+  }
+
+  #buildTranslationMap(): Map<string, string[]> {
+    const map = new Map<string, Set<string>>()
+    const resources = store.i18n?.store?.data
+    if (!resources) return new Map()
+
+    for (const localeCode of Object.keys(resources)) {
+      const namespaces = resources[localeCode]
+      if (!namespaces) continue
+
+      for (const ns of Object.keys(namespaces)) {
+        const entries = namespaces[ns]
+        if (!entries) continue
+
+        for (const entryKey of Object.keys(entries)) {
+          const val = entries[entryKey]
+          if (!val) continue
+
+          const fullKey = `${ns}:${entryKey}`
+          let set = map.get(fullKey)
+          if (!set) {
+            set = new Set<string>()
+            map.set(fullKey, set)
+          }
+
+          if (Array.isArray(val)) {
+            for (let i = 0; i < val.length; i++) {
+              if (val[i]) set.add(String(val[i]))
+            }
+          } else if (typeof val === 'string') {
+            set.add(val)
+          }
+        }
+      }
+    }
+
+    const result = new Map<string, string[]>()
+    map.forEach((set, key) => result.set(key, Array.from(set)))
+    return result
   }
 
   getData(): ProcessedData {
