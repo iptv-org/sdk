@@ -1,6 +1,6 @@
 # Class: Channel
 
-Defined in: [models/channel.ts:15](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L15)
+Defined in: [models/channel.ts:16](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L16)
 
 ## Constructors
 
@@ -10,7 +10,7 @@ Defined in: [models/channel.ts:15](https://github.com/iptv-org/sdk/blob/master/s
 new Channel(data: ChannelData): Channel;
 ```
 
-Defined in: [models/channel.ts:41](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L41)
+Defined in: [models/channel.ts:42](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L42)
 
 #### Parameters
 
@@ -30,7 +30,7 @@ Defined in: [models/channel.ts:41](https://github.com/iptv-org/sdk/blob/master/s
 id: string;
 ```
 
-Defined in: [models/channel.ts:17](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L17)
+Defined in: [models/channel.ts:18](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L18)
 
 Unique channel ID
 
@@ -42,7 +42,7 @@ Unique channel ID
 alt_names: string[];
 ```
 
-Defined in: [models/channel.ts:21](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L21)
+Defined in: [models/channel.ts:22](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L22)
 
 List of alternative channel names
 
@@ -54,7 +54,7 @@ List of alternative channel names
 network: string | null;
 ```
 
-Defined in: [models/channel.ts:23](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L23)
+Defined in: [models/channel.ts:24](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L24)
 
 Name of the network operating the channel
 
@@ -66,7 +66,7 @@ Name of the network operating the channel
 owners: string[];
 ```
 
-Defined in: [models/channel.ts:25](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L25)
+Defined in: [models/channel.ts:26](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L26)
 
 List of channel owners
 
@@ -78,7 +78,7 @@ List of channel owners
 country: string;
 ```
 
-Defined in: [models/channel.ts:27](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L27)
+Defined in: [models/channel.ts:28](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L28)
 
 Country code from which the broadcast is transmitted ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2))
 
@@ -90,7 +90,7 @@ Country code from which the broadcast is transmitted ([ISO 3166-1 alpha-2](https
 categories: string[];
 ```
 
-Defined in: [models/channel.ts:29](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L29)
+Defined in: [models/channel.ts:30](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L30)
 
 List of categories to which this channel belongs
 
@@ -102,7 +102,7 @@ List of categories to which this channel belongs
 is_nsfw: boolean;
 ```
 
-Defined in: [models/channel.ts:31](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L31)
+Defined in: [models/channel.ts:32](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L32)
 
 Indicates whether the channel broadcasts adult content
 
@@ -114,7 +114,7 @@ Indicates whether the channel broadcasts adult content
 launched: string | null;
 ```
 
-Defined in: [models/channel.ts:33](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L33)
+Defined in: [models/channel.ts:34](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L34)
 
 Launch date of the channel (`YYYY-MM-DD`)
 
@@ -126,7 +126,7 @@ Launch date of the channel (`YYYY-MM-DD`)
 closed: string | null;
 ```
 
-Defined in: [models/channel.ts:35](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L35)
+Defined in: [models/channel.ts:36](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L36)
 
 Date on which the channel closed (`YYYY-MM-DD`)
 
@@ -138,7 +138,7 @@ Date on which the channel closed (`YYYY-MM-DD`)
 replaced_by: string | null;
 ```
 
-Defined in: [models/channel.ts:37](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L37)
+Defined in: [models/channel.ts:38](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L38)
 
 The ID of the channel that this channel was replaced by
 
@@ -150,7 +150,7 @@ The ID of the channel that this channel was replaced by
 website: string | null;
 ```
 
-Defined in: [models/channel.ts:39](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L39)
+Defined in: [models/channel.ts:40](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L40)
 
 Official website URL
 
@@ -164,7 +164,7 @@ Official website URL
 get name(): string;
 ```
 
-Defined in: [models/channel.ts:56](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L56)
+Defined in: [models/channel.ts:57](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L57)
 
 ##### Returns
 
@@ -178,7 +178,7 @@ Defined in: [models/channel.ts:56](https://github.com/iptv-org/sdk/blob/master/s
 isClosed(): boolean;
 ```
 
-Defined in: [models/channel.ts:63](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L63)
+Defined in: [models/channel.ts:64](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L64)
 
 #### Returns
 
@@ -194,7 +194,7 @@ Defined in: [models/channel.ts:63](https://github.com/iptv-org/sdk/blob/master/s
 isBlocked(): boolean;
 ```
 
-Defined in: [models/channel.ts:68](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L68)
+Defined in: [models/channel.ts:69](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L69)
 
 #### Returns
 
@@ -210,7 +210,7 @@ Defined in: [models/channel.ts:68](https://github.com/iptv-org/sdk/blob/master/s
 getCountry(): Country | undefined;
 ```
 
-Defined in: [models/channel.ts:73](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L73)
+Defined in: [models/channel.ts:74](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L74)
 
 #### Returns
 
@@ -226,7 +226,7 @@ Country from which the channel is broadcasting
 getCategories(): Collection<Category>;
 ```
 
-Defined in: [models/channel.ts:78](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L78)
+Defined in: [models/channel.ts:79](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L79)
 
 #### Returns
 
@@ -242,7 +242,7 @@ List of all categories of the channel
 getFeeds(): Collection<Feed>;
 ```
 
-Defined in: [models/channel.ts:89](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L89)
+Defined in: [models/channel.ts:90](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L90)
 
 #### Returns
 
@@ -258,7 +258,7 @@ List of all feeds of the channel
 getMainFeed(): Feed | undefined;
 ```
 
-Defined in: [models/channel.ts:94](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L94)
+Defined in: [models/channel.ts:95](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L95)
 
 #### Returns
 
@@ -274,7 +274,7 @@ Main feed of the channel
 getBroadcastAreaCodes(): Collection<string>;
 ```
 
-Defined in: [models/channel.ts:99](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L99)
+Defined in: [models/channel.ts:100](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L100)
 
 #### Returns
 
@@ -290,7 +290,7 @@ List of broadcast area codes of the channel
 getBroadcastAreaLocations(): Collection<BroadcastAreaLocation>;
 ```
 
-Defined in: [models/channel.ts:109](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L109)
+Defined in: [models/channel.ts:110](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L110)
 
 #### Returns
 
@@ -306,7 +306,7 @@ List of broadcast area locations of the channel
 getLanguages(): Collection<Language>;
 ```
 
-Defined in: [models/channel.ts:119](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L119)
+Defined in: [models/channel.ts:120](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L120)
 
 #### Returns
 
@@ -322,7 +322,7 @@ List of all languages in which the channel is broadcast
 getTimezones(): Collection<Timezone>;
 ```
 
-Defined in: [models/channel.ts:129](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L129)
+Defined in: [models/channel.ts:130](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L130)
 
 #### Returns
 
@@ -338,7 +338,7 @@ List of all timezones in which the channel is broadcast
 getVideoFormats(): Collection<string>;
 ```
 
-Defined in: [models/channel.ts:139](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L139)
+Defined in: [models/channel.ts:140](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L140)
 
 #### Returns
 
@@ -354,7 +354,7 @@ List of all video formats in which the channel is broadcast
 getLogos(): Collection<Logo>;
 ```
 
-Defined in: [models/channel.ts:149](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L149)
+Defined in: [models/channel.ts:150](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L150)
 
 #### Returns
 
@@ -370,7 +370,7 @@ List of all available logos for the channel
 getStreams(): Collection<Stream>;
 ```
 
-Defined in: [models/channel.ts:154](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L154)
+Defined in: [models/channel.ts:155](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L155)
 
 #### Returns
 
@@ -386,7 +386,7 @@ List of all available streams for the channel
 getGuides(): Collection<Guide>;
 ```
 
-Defined in: [models/channel.ts:159](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L159)
+Defined in: [models/channel.ts:160](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L160)
 
 #### Returns
 
@@ -402,7 +402,7 @@ List of all available guides for the channel
 getBlocklistRecords(): Collection<BlocklistRecord>;
 ```
 
-Defined in: [models/channel.ts:164](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L164)
+Defined in: [models/channel.ts:165](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L165)
 
 #### Returns
 
@@ -418,7 +418,7 @@ List of records in the blocklist associated with the channel
 getSearchable(): ChannelSearchableData;
 ```
 
-Defined in: [models/channel.ts:169](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L169)
+Defined in: [models/channel.ts:195](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L195)
 
 #### Returns
 
@@ -434,7 +434,7 @@ Data used to search for the channel
 toJSON(): string;
 ```
 
-Defined in: [models/channel.ts:285](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L285)
+Defined in: [models/channel.ts:345](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L345)
 
 #### Returns
 
@@ -450,7 +450,7 @@ JSON version of all data
 toObject(): ChannelData;
 ```
 
-Defined in: [models/channel.ts:290](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L290)
+Defined in: [models/channel.ts:350](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L350)
 
 #### Returns
 

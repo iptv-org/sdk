@@ -3,10 +3,10 @@
 ```ts
 type ChannelSearchableData = {
   id: string;
-  name: string;
+  name: string[];
   alt_names: string[];
   alt_name: string[];
-  network: string;
+  network: string[];
   owner: string[];
   owners: string[];
   country: string;
@@ -30,9 +30,10 @@ type ChannelSearchableData = {
   formats: string[];
   timezone: string[];
   timezones: string[];
+  _categoryNames: string[];
   _languageNames: string[];
   _broadcastAreaNames: string[];
-  _countryName: string;
+  _countryName: string[];
   _guideSites: string[];
   _guideSiteNames: string[];
   _streamTitles: string[];
@@ -61,7 +62,7 @@ Defined in: [types/channel.d.ts:2](https://github.com/iptv-org/sdk/blob/master/s
 ### name
 
 ```ts
-name: string;
+name: string[];
 ```
 
 Defined in: [types/channel.d.ts:3](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L3)
@@ -91,7 +92,7 @@ Defined in: [types/channel.d.ts:5](https://github.com/iptv-org/sdk/blob/master/s
 ### network
 
 ```ts
-network: string;
+network: string[];
 ```
 
 Defined in: [types/channel.d.ts:6](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L6)
@@ -328,13 +329,23 @@ Defined in: [types/channel.d.ts:29](https://github.com/iptv-org/sdk/blob/master/
 
 ***
 
+### \_categoryNames
+
+```ts
+_categoryNames: string[];
+```
+
+Defined in: [types/channel.d.ts:30](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L30)
+
+***
+
 ### \_languageNames
 
 ```ts
 _languageNames: string[];
 ```
 
-Defined in: [types/channel.d.ts:30](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L30)
+Defined in: [types/channel.d.ts:31](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L31)
 
 ***
 
@@ -344,17 +355,17 @@ Defined in: [types/channel.d.ts:30](https://github.com/iptv-org/sdk/blob/master/
 _broadcastAreaNames: string[];
 ```
 
-Defined in: [types/channel.d.ts:31](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L31)
+Defined in: [types/channel.d.ts:32](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L32)
 
 ***
 
 ### \_countryName
 
 ```ts
-_countryName: string;
+_countryName: string[];
 ```
 
-Defined in: [types/channel.d.ts:32](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L32)
+Defined in: [types/channel.d.ts:33](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L33)
 
 ***
 
@@ -364,7 +375,7 @@ Defined in: [types/channel.d.ts:32](https://github.com/iptv-org/sdk/blob/master/
 _guideSites: string[];
 ```
 
-Defined in: [types/channel.d.ts:33](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L33)
+Defined in: [types/channel.d.ts:34](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L34)
 
 ***
 
@@ -374,7 +385,7 @@ Defined in: [types/channel.d.ts:33](https://github.com/iptv-org/sdk/blob/master/
 _guideSiteNames: string[];
 ```
 
-Defined in: [types/channel.d.ts:34](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L34)
+Defined in: [types/channel.d.ts:35](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L35)
 
 ***
 
@@ -384,7 +395,7 @@ Defined in: [types/channel.d.ts:34](https://github.com/iptv-org/sdk/blob/master/
 _streamTitles: string[];
 ```
 
-Defined in: [types/channel.d.ts:35](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L35)
+Defined in: [types/channel.d.ts:36](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L36)
 
 ***
 
@@ -394,7 +405,7 @@ Defined in: [types/channel.d.ts:35](https://github.com/iptv-org/sdk/blob/master/
 _streamUrls: string[];
 ```
 
-Defined in: [types/channel.d.ts:36](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L36)
+Defined in: [types/channel.d.ts:37](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L37)
 
 ***
 
@@ -404,7 +415,7 @@ Defined in: [types/channel.d.ts:36](https://github.com/iptv-org/sdk/blob/master/
 _feedNames: string[];
 ```
 
-Defined in: [types/channel.d.ts:37](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L37)
+Defined in: [types/channel.d.ts:38](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L38)
 
 ***
 
@@ -414,7 +425,7 @@ Defined in: [types/channel.d.ts:37](https://github.com/iptv-org/sdk/blob/master/
 _feedAltNames: string[];
 ```
 
-Defined in: [types/channel.d.ts:38](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L38)
+Defined in: [types/channel.d.ts:39](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L39)
 
 ***
 
@@ -424,7 +435,7 @@ Defined in: [types/channel.d.ts:38](https://github.com/iptv-org/sdk/blob/master/
 _streamIds: string[];
 ```
 
-Defined in: [types/channel.d.ts:39](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L39)
+Defined in: [types/channel.d.ts:40](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L40)
 
 ***
 
@@ -434,4 +445,4 @@ Defined in: [types/channel.d.ts:39](https://github.com/iptv-org/sdk/blob/master/
 _logoUrls: string[];
 ```
 
-Defined in: [types/channel.d.ts:40](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L40)
+Defined in: [types/channel.d.ts:41](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L41)

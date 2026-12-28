@@ -73,7 +73,7 @@ Defined in: [core/client.ts:40](https://github.com/iptv-org/sdk/blob/master/src/
 getData(): ProcessedData;
 ```
 
-Defined in: [core/client.ts:56](https://github.com/iptv-org/sdk/blob/master/src/core/client.ts#L56)
+Defined in: [core/client.ts:55](https://github.com/iptv-org/sdk/blob/master/src/core/client.ts#L55)
 
 #### Returns
 
@@ -87,7 +87,7 @@ Defined in: [core/client.ts:56](https://github.com/iptv-org/sdk/blob/master/src/
 searchChannels(query: string): Collection<Channel>;
 ```
 
-Defined in: [core/client.ts:60](https://github.com/iptv-org/sdk/blob/master/src/core/client.ts#L60)
+Defined in: [core/client.ts:59](https://github.com/iptv-org/sdk/blob/master/src/core/client.ts#L59)
 
 #### Parameters
 
