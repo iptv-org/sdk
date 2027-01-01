@@ -19,7 +19,7 @@ export class Stream {
   /** Maximum stream quality */
   quality: string | null
   /** Specified in cases where the broadcast for some reason may not be available to some users */
-  label: string | null
+  labels: string[]
 
   constructor(data: StreamData) {
     this.channel = data.channel || null
@@ -29,7 +29,7 @@ export class Stream {
     this.referrer = data.referrer || null
     this.user_agent = data.user_agent || null
     this.quality = data.quality || null
-    this.label = data.label || null
+    this.labels = Array.isArray(data.labels) ? data.labels : []
   }
 
   /** @returns Stream ID */
@@ -117,7 +117,7 @@ export class Stream {
       referrer: this.referrer,
       user_agent: this.user_agent,
       quality: this.quality,
-      label: this.label
+      labels: this.labels
     }
   }
 }
