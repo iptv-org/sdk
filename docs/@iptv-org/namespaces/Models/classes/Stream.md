@@ -108,10 +108,10 @@ Maximum stream quality
 
 ***
 
-### label
+### labels
 
 ```ts
-label: string | null;
+labels: string[];
 ```
 
 Defined in: [models/stream.ts:22](https://github.com/iptv-org/sdk/blob/master/src/models/stream.ts#L22)

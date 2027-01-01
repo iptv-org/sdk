@@ -9,7 +9,7 @@ type StreamData = {
   referrer: string | null;
   user_agent: string | null;
   quality: string | null;
-  label: string | null;
+  labels: string[];
 };
 ```
 
@@ -87,10 +87,10 @@ Defined in: [types/stream.d.ts:8](https://github.com/iptv-org/sdk/blob/master/sr
 
 ***
 
-### label
+### labels
 
 ```ts
-label: string | null;
+labels: string[];
 ```
 
 Defined in: [types/stream.d.ts:9](https://github.com/iptv-org/sdk/blob/master/src/types/stream.d.ts#L9)
