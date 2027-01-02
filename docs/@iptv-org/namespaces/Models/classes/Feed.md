@@ -10,7 +10,7 @@ Defined in: [models/feed.ts:7](https://github.com/iptv-org/sdk/blob/master/src/m
 new Feed(data: FeedData): Feed;
 ```
 
-Defined in: [models/feed.ts:27](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L27)
+Defined in: [models/feed.ts:25](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L25)
 
 #### Parameters
 
@@ -48,25 +48,13 @@ Unique feed ID
 
 ***
 
-### alt\_names
-
-```ts
-alt_names: string[];
-```
-
-Defined in: [models/feed.ts:15](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L15)
-
-List of alternative feed names
-
-***
-
 ### is\_main
 
 ```ts
 is_main: boolean;
 ```
 
-Defined in: [models/feed.ts:17](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L17)
+Defined in: [models/feed.ts:15](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L15)
 
 Indicates if this feed is the main for the channel
 
@@ -78,7 +66,7 @@ Indicates if this feed is the main for the channel
 broadcast_area: string[];
 ```
 
-Defined in: [models/feed.ts:19](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L19)
+Defined in: [models/feed.ts:17](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L17)
 
 List of codes describing the broadcasting area (`r/<region_code>`, `c/<country_code>`, `s/<subdivision_code>`, `ct/<city_code>`)
 
@@ -90,7 +78,7 @@ List of codes describing the broadcasting area (`r/<region_code>`, `c/<country_c
 languages: string[];
 ```
 
-Defined in: [models/feed.ts:21](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L21)
+Defined in: [models/feed.ts:19](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L19)
 
 List of language codes in which the feed is broadcast
 
@@ -102,7 +90,7 @@ List of language codes in which the feed is broadcast
 timezones: string[];
 ```
 
-Defined in: [models/feed.ts:23](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L23)
+Defined in: [models/feed.ts:21](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L21)
 
 List of timezone IDs in which the feed is broadcast
 
@@ -114,7 +102,7 @@ List of timezone IDs in which the feed is broadcast
 format: string;
 ```
 
-Defined in: [models/feed.ts:25](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L25)
+Defined in: [models/feed.ts:23](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L23)
 
 Video format of the feed
 
@@ -128,7 +116,7 @@ Video format of the feed
 get name(): string;
 ```
 
-Defined in: [models/feed.ts:39](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L39)
+Defined in: [models/feed.ts:36](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L36)
 
 ##### Returns
 
@@ -142,7 +130,7 @@ Defined in: [models/feed.ts:39](https://github.com/iptv-org/sdk/blob/master/src/
 getStreamId(): string;
 ```
 
-Defined in: [models/feed.ts:46](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L46)
+Defined in: [models/feed.ts:43](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L43)
 
 #### Returns
 
@@ -158,7 +146,7 @@ Stream ID for the feed
 getFullName(): string;
 ```
 
-Defined in: [models/feed.ts:51](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L51)
+Defined in: [models/feed.ts:48](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L48)
 
 #### Returns
 
@@ -174,7 +162,7 @@ Full name of the feed
 getChannel(): Channel | undefined;
 ```
 
-Defined in: [models/feed.ts:59](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L59)
+Defined in: [models/feed.ts:56](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L56)
 
 #### Returns
 
@@ -190,7 +178,7 @@ Channel associated with the feed
 getStreams(): Collection<Stream>;
 ```
 
-Defined in: [models/feed.ts:64](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L64)
+Defined in: [models/feed.ts:61](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L61)
 
 #### Returns
 
@@ -206,7 +194,7 @@ List of streams for the feed
 getGuides(): Collection<Guide>;
 ```
 
-Defined in: [models/feed.ts:76](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L76)
+Defined in: [models/feed.ts:73](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L73)
 
 #### Returns
 
@@ -222,7 +210,7 @@ List of guides for the feed
 getLanguages(): Collection<Language>;
 ```
 
-Defined in: [models/feed.ts:88](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L88)
+Defined in: [models/feed.ts:85](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L85)
 
 #### Returns
 
@@ -238,7 +226,7 @@ List of languages in which the feed is broadcast
 getTimezones(): Collection<Timezone>;
 ```
 
-Defined in: [models/feed.ts:99](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L99)
+Defined in: [models/feed.ts:96](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L96)
 
 #### Returns
 
@@ -254,7 +242,7 @@ List of timezones in which the feed is broadcast
 getBroadcastArea(): BroadcastArea;
 ```
 
-Defined in: [models/feed.ts:111](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L111)
+Defined in: [models/feed.ts:108](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L108)
 
 #### Returns
 
@@ -270,7 +258,7 @@ Broadcast area of the feed
 getBroadcastAreaCodes(): Collection<string>;
 ```
 
-Defined in: [models/feed.ts:116](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L116)
+Defined in: [models/feed.ts:113](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L113)
 
 #### Returns
 
@@ -286,7 +274,7 @@ List of broadcast area codes of the feed
 getBroadcastAreaLocations(): Collection<BroadcastAreaLocation>;
 ```
 
-Defined in: [models/feed.ts:121](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L121)
+Defined in: [models/feed.ts:118](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L118)
 
 #### Returns
 
@@ -302,7 +290,7 @@ List of broadcast area locations of the feed
 getLogos(): Collection<Logo>;
 ```
 
-Defined in: [models/feed.ts:126](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L126)
+Defined in: [models/feed.ts:123](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L123)
 
 #### Returns
 
@@ -318,7 +306,7 @@ List of logos for the feed
 toJSON(): string;
 ```
 
-Defined in: [models/feed.ts:131](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L131)
+Defined in: [models/feed.ts:128](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L128)
 
 #### Returns
 
@@ -334,7 +322,7 @@ JSON version of all data
 toObject(): FeedData;
 ```
 
-Defined in: [models/feed.ts:136](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L136)
+Defined in: [models/feed.ts:133](https://github.com/iptv-org/sdk/blob/master/src/models/feed.ts#L133)
 
 #### Returns
 

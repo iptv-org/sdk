@@ -434,7 +434,7 @@ Data used to search for the channel
 toJSON(): string;
 ```
 
-Defined in: [models/channel.ts:362](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L362)
+Defined in: [models/channel.ts:355](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L355)
 
 #### Returns
 
@@ -450,7 +450,7 @@ JSON version of all data
 toObject(): ChannelData;
 ```
 
-Defined in: [models/channel.ts:367](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L367)
+Defined in: [models/channel.ts:360](https://github.com/iptv-org/sdk/blob/master/src/models/channel.ts#L360)
 
 #### Returns
 

@@ -5,7 +5,6 @@ type FeedData = {
   channel: string;
   id: string;
   name: string;
-  alt_names: string[];
   is_main: boolean;
   broadcast_area: string[];
   languages: string[];
@@ -48,23 +47,13 @@ Defined in: [types/feed.d.ts:4](https://github.com/iptv-org/sdk/blob/master/src/
 
 ***
 
-### alt\_names
-
-```ts
-alt_names: string[];
-```
-
-Defined in: [types/feed.d.ts:5](https://github.com/iptv-org/sdk/blob/master/src/types/feed.d.ts#L5)
-
-***
-
 ### is\_main
 
 ```ts
 is_main: boolean;
 ```
 
-Defined in: [types/feed.d.ts:6](https://github.com/iptv-org/sdk/blob/master/src/types/feed.d.ts#L6)
+Defined in: [types/feed.d.ts:5](https://github.com/iptv-org/sdk/blob/master/src/types/feed.d.ts#L5)
 
 ***
 
@@ -74,7 +63,7 @@ Defined in: [types/feed.d.ts:6](https://github.com/iptv-org/sdk/blob/master/src/
 broadcast_area: string[];
 ```
 
-Defined in: [types/feed.d.ts:7](https://github.com/iptv-org/sdk/blob/master/src/types/feed.d.ts#L7)
+Defined in: [types/feed.d.ts:6](https://github.com/iptv-org/sdk/blob/master/src/types/feed.d.ts#L6)
 
 ***
 
@@ -84,7 +73,7 @@ Defined in: [types/feed.d.ts:7](https://github.com/iptv-org/sdk/blob/master/src/
 languages: string[];
 ```
 
-Defined in: [types/feed.d.ts:8](https://github.com/iptv-org/sdk/blob/master/src/types/feed.d.ts#L8)
+Defined in: [types/feed.d.ts:7](https://github.com/iptv-org/sdk/blob/master/src/types/feed.d.ts#L7)
 
 ***
 
@@ -94,7 +83,7 @@ Defined in: [types/feed.d.ts:8](https://github.com/iptv-org/sdk/blob/master/src/
 timezones: string[];
 ```
 
-Defined in: [types/feed.d.ts:9](https://github.com/iptv-org/sdk/blob/master/src/types/feed.d.ts#L9)
+Defined in: [types/feed.d.ts:8](https://github.com/iptv-org/sdk/blob/master/src/types/feed.d.ts#L8)
 
 ***
 
@@ -104,4 +93,4 @@ Defined in: [types/feed.d.ts:9](https://github.com/iptv-org/sdk/blob/master/src/
 format: string;
 ```
 
-Defined in: [types/feed.d.ts:10](https://github.com/iptv-org/sdk/blob/master/src/types/feed.d.ts#L10)
+Defined in: [types/feed.d.ts:9](https://github.com/iptv-org/sdk/blob/master/src/types/feed.d.ts#L9)

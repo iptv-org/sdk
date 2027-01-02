@@ -39,7 +39,6 @@ type ChannelSearchableData = {
   _streamTitles: string[];
   _streamUrls: string[];
   _feedNames: string[];
-  _feedAltNames: string[];
   _streamIds: string[];
   _logoUrls: string[];
 };
@@ -419,23 +418,13 @@ Defined in: [types/channel.d.ts:38](https://github.com/iptv-org/sdk/blob/master/
 
 ***
 
-### \_feedAltNames
-
-```ts
-_feedAltNames: string[];
-```
-
-Defined in: [types/channel.d.ts:39](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L39)
-
-***
-
 ### \_streamIds
 
 ```ts
 _streamIds: string[];
 ```
 
-Defined in: [types/channel.d.ts:40](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L40)
+Defined in: [types/channel.d.ts:39](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L39)
 
 ***
 
@@ -445,4 +434,4 @@ Defined in: [types/channel.d.ts:40](https://github.com/iptv-org/sdk/blob/master/
 _logoUrls: string[];
 ```
 
-Defined in: [types/channel.d.ts:41](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L41)
+Defined in: [types/channel.d.ts:40](https://github.com/iptv-org/sdk/blob/master/src/types/channel.d.ts#L40)
