@@ -11,8 +11,6 @@ export class Feed {
   id: string
   /** Name of the feed */
   #name: string
-  /** List of alternative feed names */
-  alt_names: string[]
   /** Indicates if this feed is the main for the channel */
   is_main: boolean
   /** List of codes describing the broadcasting area (`r/<region_code>`, `c/<country_code>`, `s/<subdivision_code>`, `ct/<city_code>`) */
@@ -28,7 +26,6 @@ export class Feed {
     this.channel = data.channel || ''
     this.id = data.id || ''
     this.#name = data.name || ''
-    this.alt_names = data.alt_names || []
     this.is_main = data.is_main || false
     this.broadcast_area = data.broadcast_area || []
     this.languages = data.languages || []
@@ -138,7 +135,6 @@ export class Feed {
       channel: this.channel,
       id: this.id,
       name: this.name,
-      alt_names: this.alt_names,
       is_main: this.is_main,
       broadcast_area: this.broadcast_area,
       languages: this.languages,

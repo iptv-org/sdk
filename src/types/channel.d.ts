@@ -36,7 +36,6 @@ export type ChannelSearchableData = {
   _streamTitles: string[]
   _streamUrls: string[]
   _feedNames: string[]
-  _feedAltNames: string[]
   _streamIds: string[]
   _logoUrls: string[]
 }

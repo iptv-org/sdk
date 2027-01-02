@@ -258,12 +258,6 @@ export class Channel {
         feedNames.add(name)
       })
     })
-    const feedAltNames = new Collection<string>()
-    this.getFeeds().forEach((feed: Feed) => {
-      feedAltNames.concat(new Collection(feed.alt_names))
-    })
-
-    feedAltNames.uniq()
 
     const videoFormats = this.getVideoFormats()
 
@@ -352,7 +346,6 @@ export class Channel {
       _streamUrls: streamUrls.all(),
       _streamIds: streamIds.all(),
       _feedNames: feedNames.uniq().all(),
-      _feedAltNames: feedAltNames.all(),
       _logoUrls: logoUrls.all(),
       _broadcastAreaNames: broadcastAreaNames.uniq().all()
     }
