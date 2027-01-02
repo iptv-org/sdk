@@ -162,11 +162,11 @@ describe('Client', () => {
     })
 
     it('can find channels by feed name', () => {
-      let results = client.searchChannels('Web')
+      let results = client.searchChannels('Rhone-Alpes')
 
       expect(results.count()).toBe(1)
       expect(results.first()).toMatchObject({
-        id: 'AndorraTV.ad'
+        id: 'France3.fr'
       })
     })
 
@@ -415,15 +415,6 @@ describe('Client', () => {
 
     it('can find channels that have more than 2 logos', () => {
       let results = client.searchChannels('logos:>2')
-
-      expect(results.count()).toBe(1)
-      expect(results.first()).toMatchObject({
-        id: 'AndorraTV.ad'
-      })
-    })
-
-    it('can find channel by feed alternative name', () => {
-      let results = client.searchChannels('Web')
 
       expect(results.count()).toBe(1)
       expect(results.first()).toMatchObject({

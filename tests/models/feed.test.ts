@@ -36,11 +36,6 @@ describe('Feed', () => {
     expect(feed.name).toBe('SD')
   })
 
-  test('alt_names', () => {
-    expect(feed.alt_names.length).toBe(1)
-    expect(feed.alt_names[0]).toBe('Web')
-  })
-
   test('is_main', () => {
     expect(feed.is_main).toBe(true)
   })
@@ -112,7 +107,6 @@ describe('Feed', () => {
       channel: 'AndorraTV.ad',
       id: 'SD',
       name: 'SD',
-      alt_names: ['Web'],
       is_main: true,
       broadcast_area: ['ct/ADCAN'],
       timezones: ['America/Port_of_Spain'],

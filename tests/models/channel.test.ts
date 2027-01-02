@@ -189,7 +189,6 @@ describe('Channel', () => {
         'https://iptv-all.lanesh4d0w.repl.co/andorra/atv_hd'
       ],
       _feedNames: ['SD'],
-      _feedAltNames: ['Web'],
       _streamIds: ['AndorraTV.ad@SD'],
       _logoUrls: [
         'https://i.imgur.com/BnhTn8i.png',
